@@ -1,0 +1,1211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARQVANTA | Luxury 3D House Designer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --navy:#0a1423;
+ --panel:#12233a;
+ --gold:#d4af65;
+ --text:#f5f2eb;
+ --muted:#a2b0c0;
+ --line:rgba(212,175,101,.22);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--text);font-family:'DM Sans',sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.topbar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 4%;background:#101d32;border-bottom:1px solid var(--line)}
+.brand{font:21px 'Playfair Display',serif;color:var(--gold)}
+.brand small{display:block;color:white;font:9px 'DM Sans',sans-serif;letter-spacing:3px;margin-top:4px}
+.top-actions,.action-row{display:flex;gap:9px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:transparent;color:var(--text);padding:10px 14px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none}
+.btn:hover{border-color:var(--gold);color:var(--gold)}
+.btn.gold{background:var(--gold);color:#101d32;border-color:var(--gold)}
+.page-heading{padding:25px 4% 18px}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:10px;font-weight:800}
+.page-heading h1{font:clamp(25px,4vw,36px) 'Playfair Display',serif;margin:8px 0}
+.page-heading p{color:var(--muted);font-size:13px}
+.workspace{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;padding:0 4% 35px;align-items:start}
+.controls,.saved-section{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px}
+.control-heading,.saved-section h2{font:20px 'Playfair Display',serif;color:var(--gold);margin:0 0 18px}
+.control-group{padding:15px 0;border-top:1px solid rgba(255,255,255,.08)}
+.control-group h3{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#e6d1a7;margin:0 0 14px}
+.field{margin:13px 0}
+.field label{display:flex;justify-content:space-between;gap:8px;color:#c4ced9;font-size:12px;margin-bottom:8px}
+.field output{color:var(--gold);font-weight:700}
+.field input[type=range]{width:100%;accent-color:var(--gold)}
+.field select,.field input[type=color]{width:100%;background:#0b192a;color:white;border:1px solid var(--line);border-radius:7px;padding:10px}
+.field input[type=color]{height:42px;padding:4px}
+.checkline{display:flex;align-items:center;gap:9px;color:#c4ced9;font-size:12px;margin:10px 0}
+.checkline input{accent-color:var(--gold)}
+.viewer-column{min-width:0}
+.viewer{position:relative;height:min(68vh,680px);min-height:420px;background:radial-gradient(ellipse at 50% 42%,#71899a,#1b3044 55%,#0c1929 100%);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+#scene{width:100%;height:100%;display:block}
+.viewer-label,.viewer-help{position:absolute;background:rgba(7,17,30,.78);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:10px;pointer-events:none}
+.viewer-label{top:15px;left:15px;letter-spacing:1.5px;color:var(--gold)}
+.viewer-help{bottom:15px;left:15px;color:#d1dbe5}
+.viewer-tools{position:absolute;top:15px;right:15px;display:flex;flex-direction:column;gap:7px}
+.viewer-tools button{width:38px;height:38px;border-radius:8px;background:rgba(7,17,30,.85);border:1px solid var(--line);color:white;font-size:16px}
+.viewer-status{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:13px 3px;color:var(--muted);font-size:11px}
+.viewer-status strong{color:var(--gold)}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.info-card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:15px}
+.info-card span{display:block;color:var(--muted);font-size:10px}
+.info-card strong{display:block;color:var(--gold);font-size:17px;margin-top:7px}
+.action-row{margin-top:15px}
+.notice{color:var(--muted);font-size:11px;line-height:1.6;margin-top:13px}
+.project-context-note{display:inline-block;background:rgba(212,175,101,.1);border:1px solid var(--line);border-radius:8px;padding:8px 11px;color:#e6d1a7;font-size:11px}
+.designer-tabs{display:flex;gap:8px;width:max-content;max-width:92%;margin:0 4% 18px;padding:6px;background:#101d32;border:1px solid var(--line);border-radius:12px}
+.designer-tab{min-width:145px;border:1px solid transparent;border-radius:8px;padding:11px 18px;background:transparent;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:1px}
+.designer-tab:hover{color:var(--gold)}
+.designer-tab[aria-selected="true"]{background:var(--gold);color:#101d32;box-shadow:0 5px 16px rgba(212,175,101,.18)}
+.designer-tab:focus-visible{outline:2px solid #f5e5c2;outline-offset:2px}
+.interior-panel{margin:0 4% 35px;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:var(--panel)}
+.interior-frame{display:block;width:100%;height:900px;border:0;background:var(--navy)}
+[hidden]{display:none!important}
+.saved-section{margin:0 4% 35px}
+.saved-section h2{margin-bottom:13px}
+#savedDesigns{display:flex;flex-wrap:wrap;gap:10px}
+.saved-item{background:#0b192a;border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-size:11px;color:#dce3eb}
+.saved-item button{margin-left:10px;background:none;border:0;color:var(--gold);font-size:11px}
+.footer{text-align:center;padding:20px;color:#718096;font-size:10px}
+@media(max-width:950px){.workspace{grid-template-columns:1fr}.controls{order:2}.viewer-column{order:1}.viewer{height:55vh}}
+@media(max-width:560px){.topbar{align-items:flex-start;flex-direction:column}.workspace{padding-left:3%;padding-right:3%}.page-heading{padding-left:3%;padding-right:3%}.viewer{min-height:340px;height:48vh}.info-grid{grid-template-columns:1fr}.saved-section{margin-left:3%;margin-right:3%}.designer-tabs{width:94%;max-width:none;margin-left:3%;margin-right:3%}.designer-tab{min-width:0;flex:1;padding:11px 8px;font-size:10px}.interior-panel{margin-left:3%;margin-right:3%}.interior-frame{height:1120px}}
+</style>
+
+<script type="importmap">
+{
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+ }
+}
+</script>
+</head>
+
+<body>
+
+<header class="topbar">
+ <div class="brand">ARQVANTA<small>BUILD BEYOND LIMITS</small></div>
+ <div class="top-actions">
+  <a class="btn" href="pages/dashboard.html">← Dashboard</a>
+  <button class="btn" id="resetButton">Reset Design</button>
+  <button class="btn gold" id="saveButton">Save Design</button>
+ </div>
+</header>
+
+<section class="page-heading">
+ <div class="eyebrow">PREMIUM ARCHITECTURE DESIGN STUDIO</div>
+ <h1>Luxury <span style="color:var(--gold)">3D House Designer</span></h1>
+ <p>Design and explore your dream home with an interactive architectural exterior preview.</p>
+ <p id="projectContextNote" class="project-context-note" hidden></p>
+</section>
+
+<div class="designer-tabs" role="tablist" aria-label="3D design view">
+ <button class="designer-tab" id="exteriorTab" type="button" role="tab" aria-selected="true" aria-controls="exteriorPanel">EXTERIOR 3D</button>
+ <button class="designer-tab" id="interiorTab" type="button" role="tab" aria-selected="false" aria-controls="interiorPanel">INTERIOR 3D</button>
+</div>
+
+<main class="workspace" id="exteriorPanel" role="tabpanel" aria-labelledby="exteriorTab">
+
+<aside class="controls">
+ <h2 class="control-heading">House Configuration</h2>
+
+ <div class="control-group">
+  <h3>01 — Plot Selection</h3>
+  <div class="field">
+   <label>Select Plot Size</label>
+   <select id="plotPreset">
+    <option value="5marla">5 Marla — 25 × 50 ft</option>
+    <option value="10marla">10 Marla — 35 × 70 ft</option>
+    <option value="custom">Custom Plot Size</option>
+   </select>
+  </div>
+  <div class="field">
+   <label>Plot Width <output id="widthValue">25 ft</output></label>
+   <input id="plotWidth" type="range" min="20" max="60" value="25">
+  </div>
+  <div class="field">
+   <label>Plot Depth <output id="depthValue">50 ft</output></label>
+   <input id="plotDepth" type="range" min="25" max="100" value="50">
+  </div>
+  <div class="field">
+   <label>Floors <output id="floorValue">2</output></label>
+   <input id="floorCount" type="range" min="1" max="3" value="2">
+  </div>
+  <div class="field">
+   <label>Roof Style</label>
+   <select id="roofStyle">
+    <option value="flat">Modern Flat Roof</option>
+    <option value="terrace">Luxury Terrace Roof</option>
+   </select>
+  </div>
+ </div>
+
+ <div class="control-group">
+  <h3>02 — Architecture & Materials</h3>
+  <div class="field">
+   <label>Architecture Style</label>
+   <select id="houseStyle">
+    <option value="modern">Modern Luxury</option>
+    <option value="classic">Contemporary Classic</option>
+   </select>
+  </div>
+  <div class="field">
+   <label>Exterior Wall Color</label>
+   <input id="wallColor" type="color" value="#e7dfd0">
+  </div>
+  <div class="field">
+   <label>Stone / Accent Color</label>
+   <input id="accentColor" type="color" value="#a88c61">
+  </div>
+  <div class="field">
+   <label>Glass Tint</label>
+   <input id="windowColor" type="color" value="#477f91">
+  </div>
+  <div class="field">
+   <label>Main Entrance Door</label>
+   <select id="doorStyle">
+    <option value="wood">Luxury Wood</option>
+    <option value="dark">Matte Black</option>
+    <option value="glass">Modern Glass</option>
+   </select>
+  </div>
+ </div>
+
+ <div class="control-group">
+  <h3>03 — Property Features</h3>
+  <label class="checkline"><input id="showBalcony" type="checkbox" checked> Glass balconies</label>
+  <label class="checkline"><input id="showGarden" type="checkbox" checked> Garden and landscape</label>
+  <label class="checkline"><input id="showBoundary" type="checkbox" checked> Boundary wall and gate</label>
+  <label class="checkline"><input id="showDriveway" type="checkbox" checked> Driveway</label>
+  <label class="checkline"><input id="showCar" type="checkbox" checked> Display a car</label>
+  <label class="checkline"><input id="showLights" type="checkbox" checked> Exterior lights</label>
+  <label class="checkline"><input id="showDimensions" type="checkbox" checked> Plot dimension guides</label>
+ </div>
+
+ <div class="action-row">
+  <button class="btn gold" id="applyButton">Apply Changes</button>
+  <button class="btn" id="resetControls">Default Values</button>
+ </div>
+
+ <p class="notice">Material textures in this preview are procedurally generated. Plot presets are illustrative examples. Actual DHA dimensions, setbacks and bylaws must be verified for the selected sector. This is not an approved construction drawing.</p>
+</aside>
+
+<section class="viewer-column">
+ <div class="viewer">
+  <canvas id="scene"></canvas>
+  <div class="viewer-label">LIVE LUXURY 3D PREVIEW</div>
+  <div class="viewer-tools">
+   <button id="zoomIn" title="Zoom in">+</button>
+   <button id="zoomOut" title="Zoom out">−</button>
+   <button id="homeView" title="Reset camera">⌂</button>
+  </div>
+  <div class="viewer-help">Drag to rotate · Scroll to zoom · Right-click to pan</div>
+ </div>
+
+ <div class="viewer-status">
+  <span>RENDER ENGINE: <strong>THREE.JS</strong></span>
+  <span>DESIGN: <strong>EXTERIOR PREVIEW</strong></span>
+  <span id="renderStatus">INITIALIZING...</span>
+ </div>
+
+ <div class="info-grid">
+  <div class="info-card"><span>Plot Dimensions</span><strong id="summarySize">25 × 50 ft</strong></div>
+  <div class="info-card"><span>Plot Category</span><strong id="summaryPlot">5 Marla</strong></div>
+  <div class="info-card"><span>Building Floors</span><strong id="summaryFloors">2 Floors</strong></div>
+ </div>
+
+ <div class="action-row">
+  <button class="btn" id="frontView">Front View</button>
+  <button class="btn" id="sideView">Side View</button>
+  <button class="btn" id="topView">Top View</button>
+  <button class="btn gold" id="downloadImage">Export 3D Image</button>
+ </div>
+</section>
+</main>
+
+<section class="saved-section" id="savedDesignSection">
+ <h2>My Saved Designs</h2>
+ <div id="savedDesigns"><span class="notice">Your saved designs will appear here.</span></div>
+</section>
+
+<section class="interior-panel" id="interiorPanel" role="tabpanel" aria-labelledby="interiorTab" hidden>
+ <iframe class="interior-frame" id="interiorFrame" title="ARQVANTA 3D Interior Studio" loading="lazy"></iframe>
+</section>
+
+<footer class="footer">© 2026 ARQVANTA · BUILD BEYOND LIMITS</footer>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const $ = id => document.getElementById(id);
+const pageParams = new URLSearchParams(window.location.search);
+const projectId = pageParams.get("project_id") || pageParams.get("projectId") || "";
+const projectName = pageParams.get("project_name") || "";
+const projectType = pageParams.get("project_type") || "";
+const projectCountry = pageParams.get("country") || "";
+const projectCity = pageParams.get("city") || "";
+const projectSociety = pageParams.get("society") || "";
+const projectPhase = pageParams.get("phase") || "";
+const projectPlotNumber = pageParams.get("plot_number") || "";
+const projectPlotSize = pageParams.get("plot_size") || "";
+const designStorageKey = projectId
+ ? `ms3DHouseDesigns:project:${encodeURIComponent(projectId)}`
+ : "ms3DHouseDesigns";
+
+function readDimensionParam(...names){
+ for(const name of names){
+  const raw=pageParams.get(name);
+  if(raw===null||raw.trim()==="")continue;
+  const value=Number(raw);
+  if(Number.isFinite(value)&&value>0)return value;
+ }
+ return null;
+}
+
+function applyDimensionParam(id,value){
+ if(value===null)return;
+ const input=$(id);
+ const min=Number(input.min);
+ const max=Number(input.max);
+ if(value<min)input.min=String(Math.floor(value));
+ if(value>max)input.max=String(Math.ceil(value));
+ input.step="any";
+ input.value=String(value);
+}
+
+const initialWidth=readDimensionParam("plot_width","plotWidth");
+const initialDepth=readDimensionParam("plot_depth","plotDepth");
+const initialFloors=readDimensionParam("floors");
+applyDimensionParam("plotWidth",initialWidth);
+applyDimensionParam("plotDepth",initialDepth);
+if(initialFloors!==null){
+ const floorInput=$("floorCount");
+ if(initialFloors<Number(floorInput.min))floorInput.min=String(Math.floor(initialFloors));
+ if(initialFloors>Number(floorInput.max))floorInput.max=String(Math.ceil(initialFloors));
+ floorInput.value=String(initialFloors);
+}
+if(initialWidth!==null||initialDepth!==null){
+ $("plotPreset").value="custom";
+}
+
+const projectContextNote=$("projectContextNote");
+function renderProjectContext(){
+ const width=Number($("plotWidth").value);
+ const depth=Number($("plotDepth").value);
+ const details=[];
+ if(projectId)details.push(`PROJECT #${projectId}`);
+ if(projectPlotSize)details.push(projectPlotSize);
+ if(Number.isFinite(width)&&Number.isFinite(depth))details.push(`${width} × ${depth} FT`);
+ projectContextNote.textContent=details.join(" · ");
+ projectContextNote.hidden=details.length===0;
+}
+renderProjectContext();
+
+const canvas = $("scene");
+const viewer = canvas.parentElement;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#b8c8d1");
+scene.fog = new THREE.Fog("#b8c8d1",35,100);
+
+const camera = new THREE.PerspectiveCamera(38,viewer.clientWidth/viewer.clientHeight,0.1,300);
+camera.position.set(12,9,15);
+
+const renderer = new THREE.WebGLRenderer({
+ canvas,
+ antialias:true,
+ preserveDrawingBuffer:true
+});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.setSize(viewer.clientWidth,viewer.clientHeight);
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.15;
+
+const orbit=new OrbitControls(camera,renderer.domElement);
+orbit.enableDamping=true;
+orbit.dampingFactor=0.055;
+orbit.maxPolarAngle=Math.PI*0.49;
+orbit.minDistance=4;
+orbit.maxDistance=45;
+
+scene.add(new THREE.HemisphereLight(0xe9f3ff,0x646052,2.1));
+
+const sun=new THREE.DirectionalLight(0xffedcf,3.1);
+sun.position.set(-10,18,12);
+sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+sun.shadow.camera.left=-25;
+sun.shadow.camera.right=25;
+sun.shadow.camera.top=25;
+sun.shadow.camera.bottom=-25;
+scene.add(sun);
+
+const fill=new THREE.DirectionalLight(0xb8d9ff,1.1);
+fill.position.set(12,9,-12);
+scene.add(fill);
+
+const ground=new THREE.Mesh(
+ new THREE.PlaneGeometry(180,180),
+ new THREE.MeshStandardMaterial({color:"#78877f",roughness:1})
+);
+ground.rotation.x=-Math.PI/2;
+ground.position.y=-0.18;
+ground.receiveShadow=true;
+scene.add(ground);
+
+const road=new THREE.Mesh(
+ new THREE.PlaneGeometry(180,5),
+ new THREE.MeshStandardMaterial({color:"#41474d",roughness:0.95})
+);
+road.rotation.x=-Math.PI/2;
+road.position.set(0,-0.13,5);
+road.receiveShadow=true;
+scene.add(road);
+
+const houseGroup=new THREE.Group();
+scene.add(houseGroup);
+
+/* PROCEDURAL MATERIAL TEXTURES */
+
+function makeTexture(type,baseColor){
+ const c=document.createElement("canvas");
+ c.width=512;
+ c.height=512;
+ const ctx=c.getContext("2d");
+
+ ctx.fillStyle=baseColor;
+ ctx.fillRect(0,0,512,512);
+
+ if(type==="marble"){
+  for(let i=0;i<45;i++){
+   ctx.beginPath();
+   ctx.moveTo(Math.random()*512,0);
+   ctx.bezierCurveTo(
+    Math.random()*512,150,
+    Math.random()*512,350,
+    Math.random()*512,512
+   );
+   ctx.strokeStyle=`rgba(90,80,70,${Math.random()*0.13})`;
+   ctx.lineWidth=Math.random()*3+0.5;
+   ctx.stroke();
+  }
+ }
+
+ if(type==="stone"){
+  for(let i=0;i<220;i++){
+   ctx.fillStyle=`rgba(55,45,35,${Math.random()*0.13})`;
+   ctx.fillRect(
+    Math.random()*512,
+    Math.random()*512,
+    Math.random()*35+5,
+    Math.random()*25+5
+   );
+  }
+ }
+
+ if(type==="wood"){
+  for(let i=0;i<65;i++){
+   ctx.beginPath();
+   ctx.moveTo(0,i*8+Math.random()*4);
+   ctx.bezierCurveTo(
+    150,i*8,
+    350,i*8+8,
+    512,i*8
+   );
+   ctx.strokeStyle="rgba(35,15,5,0.24)";
+   ctx.lineWidth=Math.random()*3+0.5;
+   ctx.stroke();
+  }
+ }
+
+ if(type==="concrete"){
+  for(let i=0;i<1500;i++){
+   ctx.fillStyle=`rgba(50,50,50,${Math.random()*0.08})`;
+   ctx.fillRect(Math.random()*512,Math.random()*512,2,2);
+  }
+ }
+
+ const texture=new THREE.CanvasTexture(c);
+ texture.colorSpace=THREE.SRGBColorSpace;
+ texture.wrapS=THREE.RepeatWrapping;
+ texture.wrapT=THREE.RepeatWrapping;
+ texture.repeat.set(2,2);
+ return texture;
+}
+
+function textureMaterial(type,color,roughness=0.75){
+ return new THREE.MeshStandardMaterial({
+  color:"#ffffff",
+  map:makeTexture(type,color),
+  roughness
+ });
+}
+
+function mat(color,roughness=0.72,metalness=0){
+ return new THREE.MeshStandardMaterial({color,roughness,metalness});
+}
+
+function block(parent,w,h,d,x,y,z,material){
+ const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
+ mesh.position.set(x,y,z);
+ mesh.castShadow=true;
+ mesh.receiveShadow=true;
+ parent.add(mesh);
+ return mesh;
+}
+
+function cylinder(parent,radius,height,x,y,z,material){
+ const mesh=new THREE.Mesh(
+  new THREE.CylinderGeometry(radius,radius,height,16),
+  material
+ );
+ mesh.position.set(x,y,z);
+ mesh.castShadow=true;
+ mesh.receiveShadow=true;
+ parent.add(mesh);
+ return mesh;
+}
+
+function makeWindow(parent,x,y,z,w,h,glassColor,frameColor){
+ const frame=textureMaterial("wood",frameColor,0.4);
+ const glass=new THREE.MeshPhysicalMaterial({
+  color:glassColor,
+  roughness:0.1,
+  metalness:0.12,
+  transparent:true,
+  opacity:0.88,
+  clearcoat:1,
+  clearcoatRoughness:0.08
+ });
+
+ block(parent,w+0.13,h+0.13,0.12,x,y,z,frame);
+ block(parent,w,h,0.14,x,y,z+0.025,glass);
+ block(parent,0.035,h,0.17,x,y,z+0.07,frame);
+ block(parent,w,0.035,0.17,x,y+h/2,z+0.07,frame);
+ block(parent,w,0.035,0.17,x,y-h/2,z+0.07,frame);
+ block(parent,0.025,h,0.17,x-w/2,y,z+0.07,frame);
+ block(parent,0.025,h,0.17,x+w/2,y,z+0.07,frame);
+}
+
+function makeTree(parent,x,z,scale=1){
+ const trunk=mat("#735039");
+ const leaves=mat("#47764c",0.9);
+
+ cylinder(parent,0.09*scale,0.9*scale,x,0.45*scale,z,trunk);
+
+ const crown=new THREE.Mesh(
+  new THREE.SphereGeometry(0.48*scale,18,14),
+  leaves
+ );
+ crown.position.set(x,1.05*scale,z);
+ crown.castShadow=true;
+ parent.add(crown);
+
+ const crown2=new THREE.Mesh(
+  new THREE.SphereGeometry(0.34*scale,16,12),
+  leaves
+ );
+ crown2.position.set(x+0.22*scale,1.32*scale,z+0.08*scale);
+ crown2.castShadow=true;
+ parent.add(crown2);
+}
+
+function makeCar(parent,x,z){
+ const body=mat("#283b50",0.3,0.45);
+ const glass=new THREE.MeshPhysicalMaterial({
+  color:"#9bb9c7",roughness:0.15,metalness:0.15
+ });
+ const tire=mat("#17191c",0.9);
+
+ block(parent,1.05,0.38,1.85,x,0.35,z,body);
+ block(parent,0.83,0.42,0.95,x,0.72,z-0.12,glass);
+
+ for(const side of [-1,1]){
+  for(const end of [-1,1]){
+   const wheel=new THREE.Mesh(
+    new THREE.CylinderGeometry(0.18,0.18,0.12,18),
+    tire
+   );
+   wheel.rotation.z=Math.PI/2;
+   wheel.position.set(x+side*0.53,0.23,z+end*0.58);
+   wheel.castShadow=true;
+   parent.add(wheel);
+  }
+ }
+}
+
+const defaults={
+ preset:"5marla",width:25,depth:50,floors:2,roof:"flat",
+ style:"modern",wall:"#e7dfd0",accent:"#a88c61",window:"#477f91",
+ door:"wood",balcony:true,garden:true,boundary:true,
+ driveway:true,car:true,lights:true,dimensions:true
+};
+
+function readSettings(){
+ return {
+  preset:$("plotPreset").value,
+  width:+$("plotWidth").value,
+  depth:+$("plotDepth").value,
+  floors:+$("floorCount").value,
+  roof:$("roofStyle").value,
+  style:$("houseStyle").value,
+  wall:$("wallColor").value,
+  accent:$("accentColor").value,
+  window:$("windowColor").value,
+  door:$("doorStyle").value,
+  balcony:$("showBalcony").checked,
+  garden:$("showGarden").checked,
+  boundary:$("showBoundary").checked,
+  driveway:$("showDriveway").checked,
+  car:$("showCar").checked,
+  lights:$("showLights").checked,
+  dimensions:$("showDimensions").checked
+ };
+}
+
+function applySettings(s){
+ $("plotPreset").value=s.preset||"custom";
+ $("plotWidth").value=s.width;
+ $("plotDepth").value=s.depth;
+ $("floorCount").value=s.floors;
+ $("roofStyle").value=s.roof;
+ $("houseStyle").value=s.style||"modern";
+ $("wallColor").value=s.wall;
+ $("accentColor").value=s.accent;
+ $("windowColor").value=s.window;
+ $("doorStyle").value=s.door;
+ $("showBalcony").checked=!!s.balcony;
+ $("showGarden").checked=!!s.garden;
+ $("showBoundary").checked=s.boundary!==false;
+ $("showDriveway").checked=s.driveway!==false;
+ $("showCar").checked=s.car!==false;
+ $("showLights").checked=s.lights!==false;
+ $("showDimensions").checked=s.dimensions!==false;
+ buildHouse();
+}
+
+function setDefaults(){
+ applySettings({...defaults});
+}
+
+function buildHouse(){
+ const s=readSettings();
+ houseGroup.clear();
+
+ const scale=0.16;
+ const plotW=s.width*scale;
+ const plotD=s.depth*scale;
+ const houseW=plotW*0.79;
+ const houseD=plotD*0.59;
+ const frontSetback=plotD*0.19;
+ const houseZ=plotD/2-frontSetback-houseD/2;
+ const floorH=1.48;
+ const totalH=s.floors*floorH;
+ const wall=textureMaterial("marble",s.wall,0.78);
+ const accent=textureMaterial("stone",s.accent,0.68);
+ const roof=textureMaterial("concrete","#aaa9a2",0.82);
+ const concrete=textureMaterial("concrete","#b7b3aa",0.9);
+ const front=houseZ+houseD/2;
+
+ // Plot foundation
+ block(houseGroup,plotW,0.12,plotD,0,-0.08,0,mat("#a7a294",0.95));
+
+ if(s.garden){
+  block(houseGroup,plotW*0.94,0.035,plotD*0.94,0,0,0,mat("#52714e",1));
+ }
+
+ // Front sidewalk
+ block(houseGroup,plotW*1.02,0.08,0.52,0,-0.01,plotD/2+0.22,concrete);
+
+ // Building foundation
+ block(houseGroup,houseW+0.22,0.2,houseD+0.22,0,0.12,houseZ,concrete);
+
+ for(let f=0;f<s.floors;f++){
+  const base=0.22+f*floorH;
+  const centerY=base+floorH/2;
+
+  // Main building
+  block(houseGroup,houseW,floorH,houseD,0,centerY,houseZ,wall);
+
+  // Stone feature panel
+  const panelW=houseW*0.32;
+  block(
+   houseGroup,panelW,floorH*0.92,0.09,
+   -houseW*0.31,centerY,front+0.055,accent
+  );
+
+  // Decorative facade bands
+  block(
+   houseGroup,houseW+0.16,0.10,houseD+0.16,
+   0,base+floorH-0.04,houseZ,accent
+  );
+
+  // Front windows
+  const winW=houseW*0.25;
+  const winH=floorH*0.53;
+
+  makeWindow(
+   houseGroup,-houseW*0.29,centerY+0.02,
+   front+0.075,winW,winH,s.window,s.accent
+  );
+
+  makeWindow(
+   houseGroup,houseW*0.29,centerY+0.02,
+   front+0.075,winW,winH,s.window,s.accent
+  );
+
+  // Decorative vertical fins
+  for(let i=0;i<3;i++){
+   block(
+    houseGroup,0.055,floorH*0.75,0.12,
+    -houseW*0.31+i*0.13,centerY,front+0.12,accent
+   );
+  }
+
+  // Side windows
+  for(const side of [-1,1]){
+   makeWindow(
+    houseGroup,
+    side*(houseW/2+0.06),
+    centerY,
+    houseZ-0.1,
+    0.84,0.64,s.window,s.accent
+   );
+  }
+
+  // Ground floor entrance
+  if(f===0){
+   let doorColor="#70472e";
+   if(s.door==="dark")doorColor="#20252b";
+   if(s.door==="glass")doorColor="#4c8495";
+
+   const doorMat=s.door==="wood"
+    ?textureMaterial("wood","#70472e",0.55)
+    :mat(doorColor,0.32,0.08);
+
+   block(
+    houseGroup,0.63,1.12,0.10,
+    houseW*0.12,base+0.58,front+0.12,doorMat
+   );
+
+   // Door frame
+   block(
+    houseGroup,0.73,0.08,0.15,
+    houseW*0.12,base+1.18,front+0.13,accent
+   );
+
+   // Door handle
+   cylinder(
+    houseGroup,0.035,0.035,
+    houseW*0.12+0.19,base+0.58,front+0.2,
+    mat("#d5b46f",0.2,0.7)
+   );
+  }else{
+   makeWindow(
+    houseGroup,houseW*0.12,centerY,
+    front+0.11,0.72,0.95,s.window,s.accent
+   );
+  }
+
+  // Balcony
+  if(s.balcony&&f>0){
+   const balconyW=houseW*0.78;
+   block(
+    houseGroup,balconyW,0.10,0.72,
+    0,base+0.12,front+0.38,accent
+   );
+
+   const rail=new THREE.MeshPhysicalMaterial({
+    color:"#c8e0e5",
+    transparent:true,
+    opacity:0.42,
+    roughness:0.12
+   });
+
+   block(
+    houseGroup,balconyW,0.39,0.045,
+    0,base+0.39,front+0.72,rail
+   );
+
+   for(let i=-3;i<=3;i++){
+    block(
+     houseGroup,0.035,0.42,0.06,
+     i*balconyW/6,base+0.39,front+0.72,accent
+    );
+   }
+  }
+
+  // Floor ledge
+  block(
+   houseGroup,houseW+0.25,0.09,houseD+0.25,
+   0,base+0.02,houseZ,concrete
+  );
+
+  // Exterior lamps
+  if(s.lights){
+   const lampMat=new THREE.MeshStandardMaterial({
+    color:"#ffe1a1",
+    emissive:"#ffb84d",
+    emissiveIntensity:1.4
+   });
+
+   for(const x of [-houseW*0.43,houseW*0.43]){
+    block(
+     houseGroup,0.10,0.16,0.055,
+     x,base+0.8,front+0.13,lampMat
+    );
+   }
+  }
+ }
+
+ // Roof
+ const roofY=0.22+totalH;
+ block(
+  houseGroup,houseW+0.36,0.20,houseD+0.36,
+  0,roofY,houseZ,roof
+ );
+
+ // Roof parapet
+ const parapetH=0.36;
+
+ block(
+  houseGroup,houseW+0.35,parapetH,0.10,
+  0,roofY+0.26,houseZ-houseD/2,wall
+ );
+ block(
+  houseGroup,houseW+0.35,parapetH,0.10,
+  0,roofY+0.26,houseZ+houseD/2,wall
+ );
+ block(
+  houseGroup,0.10,parapetH,houseD,
+  -houseW/2,roofY+0.26,houseZ,wall
+ );
+ block(
+  houseGroup,0.10,parapetH,houseD,
+  houseW/2,roofY+0.26,houseZ,wall
+ );
+
+ if(s.roof==="terrace"){
+  block(
+   houseGroup,houseW*0.55,0.12,houseD*0.35,
+   0,roofY+0.43,houseZ,accent
+  );
+  for(let i=-2;i<=2;i++){
+   block(
+    houseGroup,0.055,0.75,0.055,
+    i*0.4,roofY+0.8,houseZ,accent
+   );
+  }
+ }
+
+ // Entrance steps
+ for(let i=0;i<3;i++){
+  block(
+   houseGroup,1.1-i*0.12,0.09,0.20,
+   houseW*0.12,0.17+i*0.07,
+   front+0.35+i*0.18,concrete
+  );
+ }
+
+ // Boundary walls and gate
+ if(s.boundary){
+  const bw=0.13;
+  const bh=0.62;
+  const boundary=textureMaterial("concrete","#d2cabb",0.85);
+  const frontZ=plotD/2;
+  const gateW=Math.min(1.55,plotW*0.38);
+  const sideW=(plotW-gateW)/2;
+
+  block(houseGroup,bw,bh,plotD,-plotW/2,bh/2,0,boundary);
+  block(houseGroup,bw,bh,plotD,plotW/2,bh/2,0,boundary);
+  block(houseGroup,plotW,bh,bw,0,bh/2,-plotD/2,boundary);
+
+  block(
+   houseGroup,sideW,bh,bw,
+   -plotW/2+sideW/2,bh/2,frontZ,boundary
+  );
+  block(
+   houseGroup,sideW,bh,bw,
+   plotW/2-sideW/2,bh/2,frontZ,boundary
+  );
+
+  // Gate pillars
+  for(const x of [-gateW/2,gateW/2]){
+   block(
+    houseGroup,0.22,0.95,0.22,
+    x,0.48,frontZ,accent
+   );
+   block(
+    houseGroup,0.32,0.10,0.32,
+    x,1.0,frontZ,concrete
+   );
+  }
+
+  // Metal gate
+  const gateMat=mat("#303a43",0.38,0.65);
+
+  block(
+   houseGroup,gateW/2-0.04,0.72,0.07,
+   -gateW/4,0.43,frontZ,gateMat
+  );
+  block(
+   houseGroup,gateW/2-0.04,0.72,0.07,
+   gateW/4,0.43,frontZ,gateMat
+  );
+
+  for(let i=0;i<8;i++){
+   const x=-gateW/2+0.12+i*(gateW-0.24)/7;
+   block(
+    houseGroup,0.025,0.72,0.09,
+    x,0.43,frontZ+0.045,accent
+   );
+  }
+ }
+
+ // Driveway
+ if(s.driveway){
+  block(
+   houseGroup,
+   Math.min(1.7,plotW*0.42),
+   0.045,
+   frontSetback+0.4,
+   houseW*0.24,
+   -0.005,
+   plotD/2-frontSetback/2,
+   concrete
+  );
+ }
+
+ // Garden and trees
+ if(s.garden){
+  const plantMat=mat("#426c46",0.95);
+
+  for(const side of [-1,1]){
+   const x=side*(plotW*0.39);
+   makeTree(houseGroup,x,-plotD*0.28,Math.min(1,plotW*0.2));
+
+   for(let i=0;i<3;i++){
+    const bush=new THREE.Mesh(
+     new THREE.SphereGeometry(0.16,12,10),
+     plantMat
+    );
+    bush.position.set(x-side*0.16,0.16,plotD*0.12-i*0.35);
+    bush.castShadow=true;
+    houseGroup.add(bush);
+   }
+  }
+ }
+
+ // Car
+ if(s.car){
+  makeCar(houseGroup,houseW*0.24,plotD/2-frontSetback*0.55);
+ }
+
+ // Plot dimension lines
+ if(s.dimensions){
+  const lineMat=new THREE.LineBasicMaterial({color:0xf0c66f});
+
+  const drawLine=points=>{
+   const geometry=new THREE.BufferGeometry().setFromPoints(points);
+   houseGroup.add(new THREE.Line(geometry,lineMat));
+  };
+
+  drawLine([
+   new THREE.Vector3(-plotW/2,0.04,plotD/2+0.35),
+   new THREE.Vector3(plotW/2,0.04,plotD/2+0.35)
+  ]);
+
+  drawLine([
+   new THREE.Vector3(plotW/2+0.35,0.04,-plotD/2),
+   new THREE.Vector3(plotW/2+0.35,0.04,plotD/2)
+  ]);
+ }
+
+ $("widthValue").textContent=s.width+" ft";
+ $("depthValue").textContent=s.depth+" ft";
+ $("floorValue").textContent=s.floors;
+ $("summarySize").textContent=s.width+" × "+s.depth+" ft";
+ $("summaryPlot").textContent=projectPlotSize||
+  (s.preset==="5marla"?"5 Marla":
+  s.preset==="10marla"?"10 Marla":"Custom");
+ $("summaryFloors").textContent=s.floors+" Floors";
+ renderProjectContext();
+
+ orbit.target.set(0,totalH*0.48,0);
+}
+
+function cameraView(type){
+ const s=readSettings();
+ const w=s.width*0.16;
+ const d=s.depth*0.16;
+ const distance=Math.max(w,d)*1.25;
+
+ if(type==="front")camera.position.set(0,distance*0.65,distance*2.2);
+ else if(type==="side")camera.position.set(distance*2,distance*0.7,0);
+ else if(type==="top")camera.position.set(0,distance*2.6,0.01);
+ else camera.position.set(distance,distance*0.85,distance*1.3);
+
+ orbit.target.set(0,s.floors*1.48*0.48,0);
+ orbit.update();
+}
+
+function saveDesign(){
+ const designs=JSON.parse(localStorage.getItem(designStorageKey)||"[]");
+ const s=readSettings();
+
+ const design={
+  id:Date.now(),
+  projectId:projectId||null,
+  name:s.preset==="5marla"?"5 Marla House":
+       s.preset==="10marla"?"10 Marla House":"Custom House",
+  createdAt:new Date().toLocaleString(),
+  settings:s
+ };
+
+ designs.unshift(design);
+ localStorage.setItem(designStorageKey,JSON.stringify(designs.slice(0,30)));
+ renderSavedDesigns();
+ alert("Your house design has been saved successfully!");
+}
+
+function renderSavedDesigns(){
+ const container=$("savedDesigns");
+ const storedDesigns=JSON.parse(localStorage.getItem(designStorageKey)||"[]");
+ const designs=projectId
+  ? storedDesigns.filter(design=>String(design.projectId)===String(projectId))
+  : storedDesigns;
+
+ container.innerHTML="";
+
+ if(!designs.length){
+  container.textContent="No saved designs yet. Customize your house and click Save Design.";
+  return;
+ }
+
+ designs.forEach(design=>{
+  const item=document.createElement("div");
+  item.className="saved-item";
+
+  const label=document.createElement("span");
+  label.textContent=design.name+" · "+design.createdAt;
+
+  const load=document.createElement("button");
+  load.textContent="Load";
+  load.onclick=()=>applySettings(design.settings);
+
+  const remove=document.createElement("button");
+  remove.textContent="Delete";
+  remove.onclick=()=>{
+   const updated=designs.filter(d=>d.id!==design.id);
+   localStorage.setItem(designStorageKey,JSON.stringify(updated));
+   renderSavedDesigns();
+  };
+
+  item.append(label,load,remove);
+  container.appendChild(item);
+ });
+}
+
+function loadLatestProjectDesign(){
+ if(!projectId)return false;
+
+ const designs=JSON.parse(localStorage.getItem(designStorageKey)||"[]");
+ const savedDesign=designs.find(design=>
+  String(design.projectId)===String(projectId)&&
+  design.settings&&typeof design.settings==="object"
+ );
+
+ if(!savedDesign)return false;
+
+ applySettings(savedDesign.settings);
+ return true;
+}
+
+// Plot presets
+$("plotPreset").addEventListener("change",()=>{
+ const preset=$("plotPreset").value;
+
+ if(preset==="5marla"){
+  $("plotWidth").value=25;
+  $("plotDepth").value=50;
+ }else if(preset==="10marla"){
+  $("plotWidth").value=35;
+  $("plotDepth").value=70;
+ }
+
+ buildHouse();
+});
+
+$("plotWidth").addEventListener("input",()=>{
+ $("plotPreset").value="custom";
+ buildHouse();
+});
+
+$("plotDepth").addEventListener("input",()=>{
+ $("plotPreset").value="custom";
+ buildHouse();
+});
+
+$("floorCount").addEventListener("input",buildHouse);
+
+[
+ "roofStyle","houseStyle","wallColor","accentColor","windowColor",
+ "doorStyle","showBalcony","showGarden","showBoundary",
+ "showDriveway","showCar","showLights","showDimensions"
+].forEach(id=>$(id).addEventListener("change",buildHouse));
+
+$("applyButton").addEventListener("click",buildHouse);
+$("resetControls").addEventListener("click",setDefaults);
+$("resetButton").addEventListener("click",setDefaults);
+$("saveButton").addEventListener("click",saveDesign);
+
+$("zoomIn").addEventListener("click",()=>{
+ camera.position.sub(orbit.target).multiplyScalar(0.82).add(orbit.target);
+});
+
+$("zoomOut").addEventListener("click",()=>{
+ camera.position.sub(orbit.target).multiplyScalar(1.2).add(orbit.target);
+});
+
+$("homeView").addEventListener("click",()=>cameraView("home"));
+$("frontView").addEventListener("click",()=>cameraView("front"));
+$("sideView").addEventListener("click",()=>cameraView("side"));
+$("topView").addEventListener("click",()=>cameraView("top"));
+
+// Export image
+$("downloadImage").addEventListener("click",()=>{
+ renderer.render(scene,camera);
+ const link=document.createElement("a");
+ link.download="MS-Constructions-3D-House.png";
+ link.href=renderer.domElement.toDataURL("image/png");
+ link.click();
+});
+
+const exteriorTab=$("exteriorTab");
+const interiorTab=$("interiorTab");
+const exteriorPanel=$("exteriorPanel");
+const interiorPanel=$("interiorPanel");
+const interiorFrame=$("interiorFrame");
+
+function getInteriorContext(){
+ return {
+  type:"ms-constructions:designer-context",
+  projectId,
+  projectName,
+  projectType,
+  country:projectCountry,
+  city:projectCity,
+  society:projectSociety,
+  phase:projectPhase,
+  plotNumber:projectPlotNumber,
+  plotSize:projectPlotSize,
+  plotWidth:Number($("plotWidth").value),
+  plotDepth:Number($("plotDepth").value),
+  floors:Number($("floorCount").value)
+ };
+}
+
+function buildInteriorUrl(){
+ const url=new URL("interior/interior.html",window.location.href);
+ const context=getInteriorContext();
+ url.searchParams.set("embed","1");
+ if(context.projectId)url.searchParams.set("project_id",context.projectId);
+ if(context.projectName)url.searchParams.set("project_name",context.projectName);
+ if(context.projectType)url.searchParams.set("project_type",context.projectType);
+ if(context.country)url.searchParams.set("country",context.country);
+ if(context.city)url.searchParams.set("city",context.city);
+ if(context.society)url.searchParams.set("society",context.society);
+ if(context.phase)url.searchParams.set("phase",context.phase);
+ if(context.plotNumber)url.searchParams.set("plot_number",context.plotNumber);
+ if(context.plotSize)url.searchParams.set("plot_size",context.plotSize);
+ url.searchParams.set("plot_width",String(context.plotWidth));
+ url.searchParams.set("plot_depth",String(context.plotDepth));
+ url.searchParams.set("floors",String(context.floors));
+ return url.href;
+}
+
+function sendInteriorContext(){
+ if(!interiorFrame.contentWindow)return;
+ const frameWindow=interiorFrame.contentWindow;
+ frameWindow.postMessage(getInteriorContext(),window.location.origin);
+ frameWindow.dispatchEvent(new frameWindow.Event("resize"));
+}
+
+interiorFrame.addEventListener("load",sendInteriorContext);
+
+function activateDesignerTab(view){
+ const showInterior=view==="interior";
+ exteriorTab.setAttribute("aria-selected",String(!showInterior));
+ interiorTab.setAttribute("aria-selected",String(showInterior));
+ exteriorPanel.hidden=showInterior;
+ $("savedDesignSection").hidden=showInterior;
+ interiorPanel.hidden=!showInterior;
+
+ if(showInterior){
+  if(interiorFrame.dataset.loaded!=="true"){
+   interiorFrame.dataset.loaded="true";
+   interiorFrame.src=buildInteriorUrl();
+  }else{
+   sendInteriorContext();
+  }
+ }else{
+  resize();
+ }
+}
+
+exteriorTab.addEventListener("click",()=>activateDesignerTab("exterior"));
+interiorTab.addEventListener("click",()=>activateDesignerTab("interior"));
+exteriorTab.addEventListener("keydown",event=>{
+ if(event.key==="ArrowRight"){
+  interiorTab.focus();
+  activateDesignerTab("interior");
+ }
+});
+interiorTab.addEventListener("keydown",event=>{
+ if(event.key==="ArrowLeft"){
+  exteriorTab.focus();
+  activateDesignerTab("exterior");
+ }
+});
+
+// Responsive viewer
+function resize(){
+ const w=viewer.clientWidth;
+ const h=viewer.clientHeight;
+
+ camera.aspect=w/h;
+ camera.updateProjectionMatrix();
+ renderer.setSize(w,h);
+}
+
+window.addEventListener("resize",resize);
+
+function animate(){
+ requestAnimationFrame(animate);
+ orbit.update();
+ renderer.render(scene,camera);
+}
+
+if(!loadLatestProjectDesign())buildHouse();
+renderSavedDesigns();
+cameraView("home");
+$("renderStatus").textContent="3D EXTERIOR READY";
+animate();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARQVANTA | Material Management</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy:#101d32;
+    --dark:#0a1423;
+    --gold:#d4af65;
+    --white:#f5f2eb;
+    --muted:#9ba9ba;
+    --border:rgba(212,175,101,.18);
+}
+* {box-sizing:border-box}
+body {
+    margin:0;
+    background:var(--dark);
+    color:var(--white);
+    font-family:'DM Sans',sans-serif;
+}
+a {color:inherit;text-decoration:none}
+.layout {display:flex;min-height:100vh}
+.sidebar {
+    width:255px;min-width:255px;
+    background:var(--navy);
+    border-right:1px solid var(--border);
+    padding:28px 18px;
+    display:flex;flex-direction:column;
+}
+.brand {
+    font:800 23px 'Playfair Display',serif;
+    color:var(--gold);
+    padding:5px 12px 30px;
+}
+.brand span {
+    display:block;color:white;
+    font:700 9px 'DM Sans',sans-serif;
+    letter-spacing:3px;margin-top:5px;
+}
+.nav-label {
+    color:#718096;font-size:10px;
+    letter-spacing:2px;padding:15px 12px 10px;
+}
+.nav-link {
+    display:flex;gap:12px;align-items:center;
+    padding:13px 14px;border-radius:10px;
+    color:#bdc8d5;font-size:13px;margin:3px 0;
+}
+.nav-link:hover,.nav-link.active {
+    background:rgba(212,175,101,.13);
+    color:var(--gold);
+}
+.nav-icon {font-size:18px}
+.sidebar-bottom {margin-top:auto;padding-top:25px}
+.logout {color:#f0a2a2}
+main {flex:1;min-width:0;padding:35px}
+.topbar {
+    display:flex;justify-content:space-between;
+    align-items:center;gap:15px;margin-bottom:32px;
+}
+h1 {
+    font:700 32px 'Playfair Display',serif;
+    margin:7px 0;
+}
+.gold {color:var(--gold)}
+.subtitle {color:var(--muted);font-size:13px}
+.back {
+    border:1px solid var(--border);
+    border-radius:9px;padding:11px 16px;
+    color:var(--gold);font-size:12px;
+}
+.stats {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:18px;margin-bottom:25px;
+}
+.stat,.panel {
+    background:linear-gradient(145deg,#14243a,#0e192b);
+    border:1px solid var(--border);
+    border-radius:15px;padding:22px;
+}
+.stat small {color:var(--muted);font-size:11px}
+.stat strong {
+    display:block;font:700 27px 'Playfair Display',serif;
+    color:var(--gold);margin-top:9px;
+}
+.toolbar {
+    display:flex;gap:12px;flex-wrap:wrap;
+    justify-content:space-between;margin-bottom:18px;
+}
+input,select {
+    background:#0a1423;color:white;
+    border:1px solid var(--border);
+    border-radius:9px;padding:12px;
+    font:13px 'DM Sans',sans-serif;
+    outline:none;
+}
+input:focus,select:focus {border-color:var(--gold)}
+#search {flex:1;min-width:190px}
+button {
+    cursor:pointer;border:0;border-radius:9px;
+    background:var(--gold);color:#101d32;
+    padding:12px 18px;font-weight:800;
+}
+button:hover {filter:brightness(1.08)}
+.table-wrap {overflow-x:auto}
+table {width:100%;border-collapse:collapse;min-width:650px}
+th {
+    color:var(--gold);font-size:10px;
+    letter-spacing:1px;text-align:left;
+    padding:15px 12px;border-bottom:1px solid var(--border);
+}
+td {
+    padding:16px 12px;font-size:12px;
+    color:#d8e0e9;border-bottom:1px solid rgba(255,255,255,.06);
+}
+td strong {color:white}
+.pill {
+    display:inline-block;padding:5px 9px;
+    border-radius:20px;background:rgba(212,175,101,.12);
+    color:var(--gold);font-size:10px;
+}
+.price-btn {
+    padding:8px 12px;font-size:11px;
+}
+.message {
+    padding:12px 14px;border-radius:9px;
+    margin-bottom:15px;font-size:12px;display:none;
+}
+.message.error {display:block;background:#542c34;color:#ffdce0}
+.message.success {display:block;background:#173e34;color:#bdf5d9}
+.modal {
+    position:fixed;inset:0;background:rgba(0,0,0,.78);
+    display:none;align-items:center;justify-content:center;
+    padding:20px;z-index:10;
+}
+.modal.show {display:flex;overflow-y:auto}
+.modal-card {
+    width:100%;max-width:440px;
+    background:#14243a;border:1px solid var(--border);
+    border-radius:17px;padding:25px;
+}
+.modal-card h2 {
+    font:700 23px 'Playfair Display',serif;
+    margin-top:0;
+}
+.field {margin:15px 0}
+.field label {
+    display:block;color:var(--muted);
+    font-size:11px;margin-bottom:7px;
+}
+.field input,.field select {width:100%}
+.modal-actions {
+    display:flex;justify-content:flex-end;gap:10px;margin-top:20px;
+}
+.cancel {
+    background:transparent;color:var(--muted);
+    border:1px solid var(--border);
+}
+.empty {text-align:center;color:var(--muted);padding:30px}
+@media(max-width:850px) {
+    .sidebar {width:205px;min-width:205px}
+    main {padding:25px 18px}
+}
+@media(max-width:650px) {
+    .layout {display:block}
+    .sidebar {width:100%;min-width:0;padding:15px}
+    .brand {padding-bottom:10px}
+    .sidebar nav {display:flex;flex-wrap:wrap}
+    .nav-label {width:100%}
+    .sidebar-bottom {margin-top:5px}
+    main {padding:22px 14px}
+    .stats {grid-template-columns:1fr}
+    .topbar {align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+<aside class="sidebar">
+    <div class="brand">ARQVANTA
+        <span>BUILD BEYOND LIMITS</span>
+    </div>
+
+    <nav>
+        <div class="nav-label">Main Menu</div>
+        <a class="nav-link" href="dashboard.html"><span class="nav-icon">⌂</span> Dashboard</a>
+        <a class="nav-link" href="create-project.html"><span class="nav-icon">＋</span> Create Project</a>
+        <a class="nav-link" href="../construction-planner.html"><span class="nav-icon">🏠</span> 3D House Designer</a>
+
+        <div class="nav-label">Construction Tools</div>
+        <a class="nav-link" href="cost-estimator.html"><span class="nav-icon">◈</span> Cost Estimator</a>
+        <a class="nav-link active" href="materials.html"><span class="nav-icon">▤</span> Material Management</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a class="nav-link logout" href="../index.html">↪ Logout / Home</a>
+    </div>
+</aside>
+
+<main>
+    <header class="topbar">
+        <div>
+            <div class="subtitle">CONSTRUCTION RESOURCES / DATABASE</div>
+            <h1>Material <span class="gold">Management</span></h1>
+            <div class="subtitle">Manage construction materials and Pakistan market rates</div>
+        </div>
+        <a class="back" href="dashboard.html">← Back to Dashboard</a>
+    </header>
+
+    <section class="stats">
+        <div class="stat"><small>TOTAL MATERIALS</small><strong id="totalMaterials">—</strong></div>
+        <div class="stat"><small>PRICES AVAILABLE</small><strong id="pricedMaterials">—</strong></div>
+        <div class="stat"><small>LAST PRICE UPDATE</small><strong id="lastUpdate" style="font-size:17px">—</strong></div>
+    </section>
+
+    <section class="panel">
+        <div class="toolbar">
+            <input id="search" type="search" placeholder="Search material...">
+            <select id="categoryFilter">
+                <option value="">All Categories</option>
+            </select>
+            <button id="addButton">+ Add Material</button>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>MATERIAL</th>
+                        <th>CATEGORY</th>
+                        <th>UNIT</th>
+                        <th>UNIT PRICE (PKR)</th>
+                        <th>LAST UPDATED</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+                <tbody id="materialsBody">
+                    <tr><td colspan="6" class="empty">Loading materials...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</div>
+
+<div class="modal" id="materialModal">
+    <div class="modal-card">
+        <h2 id="modalTitle">Update Material Price</h2>
+        <div class="subtitle" id="modalMaterialName"></div>
+
+        <form id="materialForm">
+            <input type="hidden" id="materialId">
+            <div class="field" id="nameField">
+                <label>Material Name</label>
+                <input id="materialName" maxlength="120" required>
+            </div>
+            <div class="field" id="categoryField">
+                <label>Category</label>
+                <input id="materialCategory" maxlength="80" required>
+            </div>
+            <div class="field" id="unitField">
+                <label>Unit (e.g. bag, kg, piece)</label>
+                <input id="materialUnit" maxlength="30" required>
+            </div>
+            <div class="field">
+                <label>Unit Price (PKR)</label>
+                <input id="materialPrice" type="number" min="0" step="0.01" placeholder="Enter current price" required>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="cancel" id="cancelButton">Cancel</button>
+                <button type="submit" id="saveButton">Save Material</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+const API_URL = "../../backend/api/materials.php";
+let materials = [];
+let modalMode = "edit";
+
+const $ = id => document.getElementById(id);
+
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+    })[char]);
+}
+
+function money(value) {
+    if (value === null || value === undefined || value === "") return "Not set";
+    return Number(value).toLocaleString("en-PK", {
+        minimumFractionDigits:2,maximumFractionDigits:2
+    });
+}
+
+function showMessage(message, type) {
+    $("message").textContent = message;
+    $("message").className = "message " + type;
+}
+
+async function apiRequest(method, data) {
+    const response = await fetch(API_URL, {
+        method,
+        credentials:"same-origin",
+        headers:{"Content-Type":"application/json"},
+        body:data ? JSON.stringify(data) : undefined
+    });
+
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+        throw new Error(result.message || "Request failed.");
+    }
+    return result;
+}
+
+function renderMaterials() {
+    const search = $("search").value.trim().toLowerCase();
+    const category = $("categoryFilter").value;
+
+    const filtered = materials.filter(item => {
+        const matchesSearch =
+            item.material_name.toLowerCase().includes(search) ||
+            item.category.toLowerCase().includes(search);
+        return matchesSearch && (!category || item.category === category);
+    });
+
+    if (!filtered.length) {
+        $("materialsBody").innerHTML =
+            '<tr><td colspan="6" class="empty">No materials found.</td></tr>';
+        return;
+    }
+
+    $("materialsBody").innerHTML = filtered.map(item => `
+        <tr>
+            <td><strong>${escapeHtml(item.material_name)}</strong></td>
+            <td><span class="pill">${escapeHtml(item.category)}</span></td>
+            <td>${escapeHtml(item.unit)}</td>
+            <td>${money(item.unit_price)}</td>
+            <td>${item.price_updated_at ? escapeHtml(new Date(item.price_updated_at).toLocaleDateString()) : "Not updated"}</td>
+            <td><button class="price-btn" data-edit-id="${Number(item.id)}">Update Price</button></td>
+        </tr>
+    `).join("");
+}
+
+function updateStats() {
+    $("totalMaterials").textContent = materials.length;
+    $("pricedMaterials").textContent =
+        materials.filter(item => item.unit_price !== null && item.unit_price !== "").length;
+
+    const dates = materials.map(item => item.price_updated_at).filter(Boolean);
+    $("lastUpdate").textContent = dates.length
+        ? new Date(Math.max(...dates.map(date => new Date(date).getTime()))).toLocaleDateString()
+        : "Not yet";
+}
+
+function updateCategories() {
+    const current = $("categoryFilter").value;
+    const categories = [...new Set(materials.map(item => item.category))].sort();
+
+    $("categoryFilter").innerHTML =
+        '<option value="">All Categories</option>' +
+        categories.map(category =>
+            `<option value="${escapeHtml(category)}">${escapeHtml(category)}</option>`
+        ).join("");
+
+    $("categoryFilter").value = current;
+}
+
+async function loadMaterials() {
+    try {
+        const result = await apiRequest("GET");
+        materials = result.materials || [];
+        updateStats();
+        updateCategories();
+        renderMaterials();
+    } catch (error) {
+        $("materialsBody").innerHTML =
+            '<tr><td colspan="6" class="empty">Unable to load materials.</td></tr>';
+        showMessage(error.message, "error");
+    }
+}
+
+function openModal(mode, item = null) {
+    modalMode = mode;
+    $("materialForm").reset();
+    $("materialId").value = item ? item.id : "";
+
+    $("modalTitle").textContent =
+        mode === "add" ? "Add New Material" : "Update Material Price";
+
+    $("modalMaterialName").textContent = item ? item.material_name : "Add a construction material";
+
+    $("nameField").style.display = mode === "add" ? "block" : "none";
+    $("categoryField").style.display = mode === "add" ? "block" : "none";
+    $("unitField").style.display = mode === "add" ? "block" : "none";
+
+    $("materialPrice").value = item && item.unit_price !== null ? item.unit_price : "";
+    $("saveButton").textContent = mode === "add" ? "Add Material" : "Update Price";
+
+    if (item) {
+        $("materialName").value = item.material_name;
+        $("materialCategory").value = item.category;
+        $("materialUnit").value = item.unit;
+    }
+
+    $("materialModal").classList.add("show");
+}
+
+function closeModal() {
+    $("materialModal").classList.remove("show");
+}
+
+$("addButton").addEventListener("click", () => openModal("add"));
+$("cancelButton").addEventListener("click", closeModal);
+$("search").addEventListener("input", renderMaterials);
+$("categoryFilter").addEventListener("change", renderMaterials);
+
+$("materialsBody").addEventListener("click", event => {
+    const button = event.target.closest("[data-edit-id]");
+    if (!button) return;
+
+    const item = materials.find(material => Number(material.id) === Number(button.dataset.editId));
+    if (item) openModal("edit", item);
+});
+
+$("materialForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const price = Number($("materialPrice").value);
+    if (!Number.isFinite(price) || price < 0) {
+        showMessage("Enter a valid non-negative price.", "error");
+        return;
+    }
+
+    const data = modalMode === "add"
+        ? {
+            materialName:$("materialName").value.trim(),
+            category:$("materialCategory").value.trim(),
+            unit:$("materialUnit").value.trim(),
+            unitPrice:price
+        }
+        : {
+            id:Number($("materialId").value),
+            unitPrice:price
+        };
+
+    $("saveButton").disabled = true;
+    $("saveButton").textContent = "Saving...";
+
+    try {
+        const result = await apiRequest(modalMode === "add" ? "POST" : "PUT", data);
+        closeModal();
+        showMessage(result.message, "success");
+        await loadMaterials();
+    } catch (error) {
+        showMessage(error.message, "error");
+    } finally {
+        $("saveButton").disabled = false;
+        $("saveButton").textContent = modalMode === "add" ? "Add Material" : "Update Price";
+    }
+});
+
+loadMaterials();
+</script>
+</body>
+</html>

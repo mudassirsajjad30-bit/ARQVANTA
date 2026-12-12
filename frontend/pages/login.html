@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARQVANTA | Login</title>
+
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+
+<div class="auth-container">
+
+    <!-- LEFT SIDE -->
+    <div class="auth-visual">
+
+        <div class="visual-overlay"></div>
+
+        <div class="brand">
+            <span class="brand-mark">MS</span>
+            <div>
+                <h2>ARQVANTA</h2>
+                <p>BUILD BEYOND LIMITS</p>
+            </div>
+        </div>
+
+        <div class="visual-content">
+            <span class="eyebrow">WELCOME TO ARQVANTA</span>
+
+            <h1>Build your<br>dreams into<br>reality.</h1>
+
+            <p>
+                Plan, design and manage your construction journey
+                with one intelligent platform.
+            </p>
+        </div>
+
+        <div class="visual-footer">
+            PLAN · DESIGN · ESTIMATE · BUILD
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="auth-form-section">
+
+        <a href="../index.html" class="back-home">
+            ← Back to Home
+        </a>
+
+        <div class="form-wrapper">
+
+            <span class="eyebrow">YOUR PROJECT STARTS HERE</span>
+
+            <h1>Welcome <i>Back.</i></h1>
+
+            <p class="form-subtitle">
+                Sign in to continue your construction journey.
+            </p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="email">EMAIL ADDRESS</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email address"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">PASSWORD</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <a href="#" class="forgot-password">
+                    Forgot password?
+                </a>
+
+                <label class="remember-me">
+                    <input type="checkbox" id="rememberMe">
+                    <span>Remember me</span>
+                </label>
+
+                <button type="submit" class="auth-button">
+                    SIGN IN TO YOUR ACCOUNT →
+                </button>
+
+                <p id="loginMessage" class="form-message"></p>
+
+            </form>
+
+            <div class="form-bottom">
+                NEW TO ARQVANTA?
+
+                <a href="signup.html">
+                    Create your account →
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="../js/auth.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,208 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARQVANTA | 3D Interior Studio</title>
+<script>
+    if (new URLSearchParams(window.location.search).get("embed") === "1") {
+        document.documentElement.classList.add("embedded");
+    }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/interior.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="../index.html" class="brand">
+        <span class="brand-icon">MS</span>
+        <span>ARQVANTA<small>INTERIOR DESIGN STUDIO</small></span>
+    </a>
+    <a href="../exterior/exterior.html" class="back-btn">← Exterior Studio</a>
+</header>
+
+<main class="layout">
+    <aside class="sidebar">
+        <div class="intro">
+            <span class="eyebrow">ARCHITECTURAL EXPERIENCE</span>
+            <h2>Interior Studio</h2>
+            <p>Design the spaces inside your dream home.</p>
+        </div>
+
+        <section class="section">
+            <h3>01 / SELECT YOUR ROOM</h3>
+            <label>Room Type</label>
+            <select id="roomType">
+                <option value="living">Luxury Living Room</option>
+                <option value="bedroom">Master Bedroom</option>
+                <option value="kitchen">Modern Kitchen</option>
+                <option value="dining">Dining Room</option>
+                <option value="bathroom">Luxury Bathroom</option>
+            </select>
+        </section>
+
+        <section class="section">
+            <h3>02 / INTERIOR STYLE</h3>
+            <label>Design Theme</label>
+            <select id="designStyle">
+                <option value="modern">Modern Luxury</option>
+                <option value="minimal">Minimalist</option>
+                <option value="classic">Classic Elegance</option>
+            </select>
+        </section>
+
+        <section class="section">
+            <h3>03 / MATERIALS & COLORS</h3>
+            <label>Wall Color</label>
+            <div class="swatches" id="wallColors">
+                <button class="swatch active" data-color="#e9e2d6" style="background:#e9e2d6"></button>
+                <button class="swatch" data-color="#d2d7d4" style="background:#d2d7d4"></button>
+                <button class="swatch" data-color="#b8a18a" style="background:#b8a18a"></button>
+                <button class="swatch" data-color="#777e83" style="background:#777e83"></button>
+                <button class="swatch" data-color="#f5f1e8" style="background:#f5f1e8"></button>
+            </div>
+
+            <label>Floor Material</label>
+            <select id="floorMaterial">
+                <option value="marble">White Marble</option>
+                <option value="wood">Natural Wood</option>
+                <option value="dark">Dark Luxury Stone</option>
+                <option value="cream">Cream Porcelain</option>
+            </select>
+
+            <label>Furniture Color</label>
+            <select id="furnitureColor">
+                <option value="#a87952">Warm Brown</option>
+                <option value="#ded5c8">Ivory</option>
+                <option value="#555c64">Charcoal</option>
+                <option value="#8c7770">Dusty Rose</option>
+                <option value="#334b48">Forest Green</option>
+            </select>
+        </section>
+
+        <section class="section">
+            <h3>04 / ROOM FEATURES</h3>
+            <label class="toggle">Furniture <input type="checkbox" id="furniture" checked><span></span></label>
+            <label class="toggle">Ceiling Design <input type="checkbox" id="ceiling" checked><span></span></label>
+            <label class="toggle">Decor & Plants <input type="checkbox" id="decor" checked><span></span></label>
+            <label class="toggle">Interior Lights <input type="checkbox" id="lights" checked><span></span></label>
+        </section>
+
+        <section class="section">
+            <h3>05 / ENVIRONMENT</h3>
+            <label>Lighting</label>
+            <select id="lighting">
+                <option value="day">Natural Daylight</option>
+                <option value="warm">Warm Evening</option>
+                <option value="night">Night Mode</option>
+            </select>
+        </section>
+
+        <button id="applyBtn" class="primary-btn">APPLY DESIGN ↗</button>
+        <button id="resetBtn" class="reset-btn">RESET DESIGN</button>
+    </aside>
+
+    <section class="workspace">
+        <div class="workspace-header">
+            <div>
+                <span class="eyebrow">MS INTERIOR VISUALIZER</span>
+                <h1 id="roomTitle">Luxury Living Room</h1>
+                <p>Explore and customize your interior in 3D.</p>
+                <p id="projectContext" class="project-context" hidden></p>
+            </div>
+            <div class="camera-controls">
+                <button id="frontView">Front View</button>
+                <button id="topView">Top View</button>
+                <button id="resetView">Reset Camera</button>
+            </div>
+        </div>
+
+        <div class="scene-wrap">
+            <div id="loading">Preparing your interior...</div>
+            <div id="scene"></div>
+            <div class="scene-tag">
+                <strong>3D INTERIOR PREVIEW</strong>
+                <small>DRAG TO ROTATE · SCROLL TO ZOOM</small>
+            </div>
+            <div class="scene-footer">
+                <span id="roomLabel">LIVING ROOM</span>
+                <span>ARQVANTA</span>
+            </div>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card"><span>DESIGN CATEGORY</span><strong id="category">Living Space</strong></div>
+            <div class="feature-card"><span>ROOM DIMENSIONS</span><strong>20 × 18 FT</strong></div>
+            <div class="feature-card"><span>DESIGN STYLE</span><strong id="styleLabel">Modern Luxury</strong></div>
+            <div class="feature-card"><span>VISUALIZATION</span><strong>Interactive 3D</strong></div>
+        </div>
+
+        <p class="disclaimer">This is a conceptual 3D interior visualization. Furniture sizes, electrical plans and final material specifications should be verified before construction.</p>
+    </section>
+</main>
+
+<script>
+    (() => {
+        const contextLabel = document.getElementById("projectContext");
+        const initialParams = new URLSearchParams(window.location.search);
+
+        function renderProjectContext(context) {
+            const details = [];
+            const projectId = String(context.projectId || "").trim();
+            const projectName = String(context.projectName || "").trim();
+            const projectType = String(context.projectType || "").trim();
+            const city = String(context.city || "").trim();
+            const society = String(context.society || "").trim();
+            const plotSize = String(context.plotSize || "").trim();
+            const width = Number(context.plotWidth);
+            const depth = Number(context.plotDepth);
+            const floors = Number(context.floors);
+
+            if (projectId) details.push("PROJECT #" + projectId);
+            if (projectName) details.push(projectName);
+            if (projectType) details.push(projectType);
+            if (city || society) details.push([city, society].filter(Boolean).join(" · "));
+            if (plotSize) details.push(plotSize);
+            if (Number.isFinite(width) && width > 0 && Number.isFinite(depth) && depth > 0) {
+                details.push(width + " × " + depth + " FT");
+            }
+            if (Number.isInteger(floors) && floors > 0) {
+                details.push(floors + (floors === 1 ? " FLOOR" : " FLOORS"));
+            }
+
+            contextLabel.textContent = details.join(" · ");
+            contextLabel.hidden = details.length === 0;
+        }
+
+        renderProjectContext({
+            projectId: initialParams.get("project_id"),
+            projectName: initialParams.get("project_name"),
+            projectType: initialParams.get("project_type"),
+            city: initialParams.get("city"),
+            society: initialParams.get("society"),
+            plotSize: initialParams.get("plot_size"),
+            plotWidth: initialParams.get("plot_width"),
+            plotDepth: initialParams.get("plot_depth"),
+            floors: initialParams.get("floors")
+        });
+
+        window.addEventListener("message", event => {
+            if (
+                event.source !== window.parent ||
+                event.origin !== window.location.origin ||
+                !event.data ||
+                event.data.type !== "ms-constructions:designer-context"
+            ) {
+                return;
+            }
+
+            renderProjectContext(event.data);
+        });
+    })();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="js/interior.js"></script>
+</body>
+</html>

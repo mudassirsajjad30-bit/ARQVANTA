@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARQVANTA | Budget & Expense Management</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <style>
+        :root {
+            --navy: #101d32;
+            --gold: #d6b77a;
+            --bg: #f4f6fa;
+            --muted: #758197;
+            --border: #e7eaf0;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--navy);
+            font-family: Arial, sans-serif;
+        }
+
+        .budget-page {
+            max-width: 1250px;
+            margin: auto;
+            padding: 35px 25px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            margin: 0 0 8px;
+            font-size: 27px;
+        }
+
+        .page-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .gold-label {
+            color: #98733b;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 9px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 23px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 20px rgba(16,29,50,.035);
+        }
+
+        .panel h2 {
+            font-size: 17px;
+            margin: 0 0 18px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        select, input, textarea {
+            width: 100%;
+            border: 1px solid #dfe4ec;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 13px;
+            outline: none;
+            background: white;
+            color: var(--navy);
+        }
+
+        select:focus, input:focus, textarea:focus {
+            border-color: var(--gold);
+        }
+
+        .project-select { max-width: 550px; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0,1fr));
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 19px;
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            font-size: 11px;
+            margin: 0 0 13px;
+        }
+
+        .stat-card h3 {
+            font-size: 21px;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .stat-card small {
+            color: var(--muted);
+            display: block;
+            margin-top: 8px;
+            font-size: 10px;
+        }
+
+        .forms-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group { margin-bottom: 15px; }
+
+        .primary-btn {
+            background: var(--navy);
+            color: white;
+            border: 1px solid var(--navy);
+            padding: 12px 19px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .primary-btn:hover {
+            background: #1c3455;
+        }
+
+        .gold-btn {
+            background: var(--gold);
+            color: #18243a;
+            border-color: var(--gold);
+        }
+
+        .gold-btn:hover { background: #c8a767; }
+
+        .table-wrap { overflow-x: auto; }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 13px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+        }
+
+        th {
+            color: var(--muted);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+        }
+
+        .message {
+            display: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 12px;
+        }
+
+        .message.show { display: block; }
+
+        .message.error {
+            color: #a12d36;
+            background: #fff0f0;
+        }
+
+        .message.success {
+            color: #176b45;
+            background: #eaf8f0;
+        }
+
+        .empty-state {
+            color: var(--muted);
+            text-align: center;
+            padding: 25px;
+            font-size: 13px;
+        }
+
+        .progress-track {
+            height: 9px;
+            border-radius: 20px;
+            background: #edf0f5;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            background: var(--gold);
+            transition: width .3s;
+        }
+
+        .danger-btn {
+            background: #fff0f0;
+            color: #b52e39;
+            border: 0;
+            border-radius: 5px;
+            padding: 7px 10px;
+            cursor: pointer;
+        }
+
+        @media(max-width:850px) {
+            .stats-grid { grid-template-columns: repeat(2,1fr); }
+            .forms-grid { grid-template-columns: 1fr; }
+        }
+
+        @media(max-width:480px) {
+            .budget-page { padding: 22px 14px; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+            .stat-card { padding: 13px; }
+            .stat-card h3 { font-size: 16px; }
+            .page-heading h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+<main class="budget-page">
+
+    <header class="page-heading">
+        <div>
+            <div class="gold-label">FINANCIAL CONTROL CENTER</div>
+            <h1>Budget & Expense Management</h1>
+            <p>Monitor construction spending and control your project finances.</p>
+        </div>
+        <a href="dashboard.html" class="primary-btn" style="text-decoration:none">← Dashboard</a>
+    </header>
+
+    <div id="pageMessage" class="message"></div>
+
+    <section class="panel">
+        <h2>Select Construction Project</h2>
+        <label class="field-label" for="projectSelect">Your Projects</label>
+        <select id="projectSelect" class="project-select">
+            <option value="">Loading projects...</option>
+        </select>
+    </section>
+
+    <section class="stats-grid">
+        <article class="stat-card">
+            <p>TOTAL PROJECT BUDGET</p>
+            <h3 id="totalBudget">PKR 0</h3>
+            <small>Approved budget</small>
+        </article>
+        <article class="stat-card">
+            <p>TOTAL EXPENSES</p>
+            <h3 id="totalExpenses">PKR 0</h3>
+            <small>Recorded spending</small>
+        </article>
+        <article class="stat-card">
+            <p>REMAINING BALANCE</p>
+            <h3 id="remainingBalance">PKR 0</h3>
+            <small>Available funds</small>
+        </article>
+        <article class="stat-card">
+            <p>BUDGET UTILIZATION</p>
+            <h3 id="budgetUsage">0%</h3>
+            <div class="progress-track">
+                <div class="progress-fill" id="budgetProgress"></div>
+            </div>
+        </article>
+    </section>
+
+    <section class="forms-grid">
+
+        <div class="panel">
+            <h2>Set Project Budget</h2>
+            <form id="budgetForm">
+                <div class="form-group">
+                    <label class="field-label" for="budgetAmount">Total Budget (PKR)</label>
+                    <input type="number" id="budgetAmount" min="0" step="0.01" placeholder="e.g. 15000000" required>
+                </div>
+                <div class="form-group">
+                    <label class="field-label" for="budgetNotes">Budget Notes</label>
+                    <textarea id="budgetNotes" rows="3" placeholder="Additional budget details..."></textarea>
+                </div>
+                <button class="primary-btn gold-btn" type="submit">SAVE PROJECT BUDGET</button>
+            </form>
+        </div>
+
+        <div class="panel">
+            <h2>Record New Expense</h2>
+            <form id="expenseForm">
+                <div class="form-group">
+                    <label class="field-label" for="expenseCategory">Expense Category</label>
+                    <select id="expenseCategory" required>
+                        <option value="">Select Category</option>
+                        <option>Bricks</option>
+                        <option>Cement</option>
+                        <option>Steel</option>
+                        <option>Sand & Crush</option>
+                        <option>Labour</option>
+                        <option>Electrical</option>
+                        <option>Plumbing</option>
+                        <option>Wood & Finishing</option>
+                        <option>Transport</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="field-label" for="expenseDescription">Description</label>
+                    <input type="text" id="expenseDescription" maxlength="500" placeholder="Expense details">
+                </div>
+                <div class="form-group">
+                    <label class="field-label" for="expenseAmount">Amount (PKR)</label>
+                    <input type="number" id="expenseAmount" min="0.01" step="0.01" placeholder="e.g. 50000" required>
+                </div>
+                <div class="form-group">
+                    <label class="field-label" for="expenseDate">Expense Date</label>
+                    <input type="date" id="expenseDate" required>
+                </div>
+                <button class="primary-btn" type="submit">ADD EXPENSE</button>
+            </form>
+        </div>
+
+    </section>
+
+    <section class="panel">
+        <h2>Expense History</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="expenseTableBody">
+                    <tr><td colspan="5" class="empty-state">Select a project to view expenses.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<script src="../js/budget-management.js"></script>
+</body>
+</html>

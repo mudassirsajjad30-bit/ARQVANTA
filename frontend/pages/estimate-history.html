@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARQVANTA | Estimate History</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/estimate-history.css">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">ARQVANTA<span>BUILD BEYOND LIMITS</span></div>
+        <div class="nav-label">MAIN MENU</div>
+        <a class="nav-link" href="dashboard.html">⌂ Dashboard</a>
+        <a class="nav-link" href="create-project.html">＋ Create Project</a>
+        <a class="nav-link" href="../construction-planner.html">🏠 3D House Designer</a>
+        <a class="nav-link" href="cost-estimator.html">◈ Cost Estimator</a>
+        <a class="nav-link active" href="estimate-history.html">▤ Estimate History</a>
+        <a class="nav-link" href="materials.html">▧ Material Management</a>
+        <div class="sidebar-bottom">
+            <a class="nav-link logout" href="../index.html">↪ Logout / Home</a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <span class="eyebrow">CONSTRUCTION PLANNING SUITE</span>
+                <h1>Estimate <span>History</span></h1>
+                <p>Review your saved construction estimates and detailed cost breakdowns.</p>
+            </div>
+            <a class="gold-button" href="cost-estimator.html">＋ New Estimate</a>
+        </header>
+
+        <div id="status" class="status" role="status">Loading your saved estimates...</div>
+
+        <section class="stats">
+            <article class="stat-card">
+                <span>TOTAL ESTIMATES</span>
+                <strong id="totalEstimates">—</strong>
+                <small>Saved records</small>
+            </article>
+            <article class="stat-card">
+                <span>TOTAL ESTIMATED VALUE</span>
+                <strong id="totalValue">—</strong>
+                <small>Combined saved estimates</small>
+            </article>
+            <article class="stat-card">
+                <span>LATEST ESTIMATE</span>
+                <strong id="latestEstimate">—</strong>
+                <small>Most recent saved record</small>
+            </article>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Saved Estimates</h2>
+                    <p>Your estimates are retrieved securely from your account.</p>
+                </div>
+                <button class="refresh-button" id="refreshBtn" type="button">↻ Refresh</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ESTIMATE</th>
+                            <th>PROJECT</th>
+                            <th>MATERIAL COST</th>
+                            <th>LABOUR COST</th>
+                            <th>TOTAL COST</th>
+                            <th>DATE</th>
+                            <th>DETAILS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        <tr><td colspan="7" class="empty">Loading estimates...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="detail-panel" id="detailPanel" hidden>
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">ESTIMATE BREAKDOWN</span>
+                    <h2 id="detailTitle">Estimate Details</h2>
+                    <p id="detailMeta"></p>
+                </div>
+                <button class="gold-button" id="downloadPdf" type="button">↓ Download PDF</button>
+                <button class="refresh-button" id="closeDetails" type="button">Close</button>
+            </div>
+
+            <div class="detail-summary" id="detailSummary"></div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>MATERIAL</th>
+                            <th>QUANTITY</th>
+                            <th>UNIT RATE</th>
+                            <th>ESTIMATED COST</th>
+                            <th>SOURCE</th>
+                            <th>RATE DATE</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="detailBody"></tbody>
+                </table>
+            </div>
+            <p class="disclaimer">Indicative planning estimate; not a contractor quotation or structural engineering calculation.</p>
+        </section>
+
+        <footer>ARQVANTA · BUILD BEYOND LIMITS</footer>
+    </main>
+</div>
+<script src="../js/estimate-history.js"></script>
+</body>
+</html>

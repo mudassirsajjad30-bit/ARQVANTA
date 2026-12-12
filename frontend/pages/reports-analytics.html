@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARQVANTA | Reports & Analytics</title>
+    <style>
+        :root {
+            --navy: #101c32;
+            --navy-light: #192943;
+            --gold: #c9a45c;
+            --gold-light: #e5ca8c;
+            --bg: #f4f5f8;
+            --white: #ffffff;
+            --text: #243149;
+            --muted: #8791a3;
+            --border: #e8ebf0;
+            --green: #18845b;
+            --red: #c64d4d;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .topbar {
+            background: var(--navy);
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .brand span { color: var(--gold-light); }
+
+        .topbar small {
+            display: block;
+            color: #aeb9c9;
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-top: 5px;
+        }
+
+        .top-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+        .btn {
+            border: 1px solid var(--gold);
+            background: transparent;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 7px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .btn.gold { background: var(--gold); color: var(--navy); }
+
+        .container { max-width: 1450px; margin: auto; padding: 32px 5%; }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 27px;
+        }
+
+        .eyebrow {
+            color: #a17c36;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin-bottom: 9px;
+        }
+
+        h1 { font-size: clamp(25px, 4vw, 34px); color: var(--navy); }
+        .subtitle { color: var(--muted); margin-top: 8px; font-size: 13px; }
+
+        .date-label {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: #667085;
+            font-size: 12px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            color: var(--navy);
+            margin: 30px 0 15px;
+            font-weight: 800;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .stat-card, .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 5px 20px rgba(16,28,50,.035);
+        }
+
+        .stat-card { position: relative; overflow: hidden; }
+        .stat-card:after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--gold);
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+            color: var(--navy);
+            font-size: clamp(20px, 3vw, 28px);
+            font-weight: 800;
+            margin: 13px 0 7px;
+            overflow-wrap: anywhere;
+        }
+
+        .stat-note { color: var(--muted); font-size: 11px; }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 18px;
+        }
+
+        .panel-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .panel-heading h3 { font-size: 15px; color: var(--navy); }
+        .panel-heading span { color: var(--muted); font-size: 11px; }
+
+        .chart {
+            min-height: 220px;
+            display: flex;
+            align-items: end;
+            justify-content: space-around;
+            gap: 10px;
+            padding: 15px 4px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .chart-empty {
+            width: 100%;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            align-self: center;
+        }
+
+        .bar-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: end;
+            height: 200px;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .bar {
+            width: min(34px, 75%);
+            min-height: 3px;
+            background: linear-gradient(180deg, var(--gold-light), var(--gold));
+            border-radius: 5px 5px 0 0;
+        }
+
+        .bar-month {
+            color: var(--muted);
+            font-size: 9px;
+            text-align: center;
+        }
+
+        .material-list { display: grid; gap: 17px; }
+        .material-row { display: grid; gap: 8px; }
+        .material-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 11px;
+        }
+
+        .material-info strong { color: var(--navy); }
+        .material-info span { color: var(--muted); }
+
+        .track {
+            height: 8px;
+            background: #edf0f4;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            border-radius: 20px;
+        }
+
+        .table-wrap { overflow-x: auto; }
+
+        table { width: 100%; border-collapse: collapse; min-width: 720px; }
+        th {
+            text-align: left;
+            padding: 14px 12px;
+            background: #f7f8fa;
+            color: #788397;
+            font-size: 10px;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+        }
+
+        td strong { color: var(--navy); }
+        .empty {
+            text-align: center;
+            color: var(--muted);
+            padding: 35px 15px;
+            font-size: 12px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #eef2f7;
+            color: #526176;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .status.completed { background: #e7f5ee; color: var(--green); }
+        .status.active { background: #fff5df; color: #987126; }
+
+        .message {
+            padding: 13px 16px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            background: #fff5df;
+            color: #8b6825;
+            font-size: 12px;
+            display: none;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        @media(max-width: 900px) {
+            .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .analytics-grid { grid-template-columns: 1fr; }
+        }
+
+        @media(max-width: 520px) {
+            .stats { grid-template-columns: 1fr; }
+            .container { padding: 24px 4%; }
+            .topbar { padding: 17px 4%; }
+            .stat-card, .panel { padding: 17px; }
+        }
+
+        @media print {
+            body { background: white; }
+            .top-actions { display: none; }
+            .container { max-width: 100%; padding: 15px; }
+            .stat-card, .panel { box-shadow: none; break-inside: avoid; }
+            .footer { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="topbar">
+    <div>
+        <div class="brand">MS <span>CONSTRUCTIONS</span></div>
+        <small>BUILD BEYOND LIMITS</small>
+    </div>
+    <div class="top-actions">
+        <a class="btn" href="dashboard.html">← Dashboard</a>
+        <button class="btn gold" onclick="window.print()">PRINT / SAVE PDF</button>
+    </div>
+</header>
+
+<main class="container">
+    <section class="heading">
+        <div>
+            <div class="eyebrow">FINANCIAL INTELLIGENCE CENTER</div>
+            <h1>Reports & Analytics</h1>
+            <p class="subtitle">A complete overview of your construction projects and financial performance.</p>
+        </div>
+        <div class="date-label" id="reportDate">Generating report...</div>
+    </section>
+
+    <div class="message" id="reportMessage"></div>
+
+    <h2 class="section-title">Financial Overview</h2>
+    <section class="stats">
+        <article class="stat-card">
+            <div class="stat-label">Total Projects</div>
+            <div class="stat-value" id="totalProjects">—</div>
+            <div class="stat-note">Registered construction projects</div>
+        </article>
+        <article class="stat-card">
+            <div class="stat-label">Total Project Budget</div>
+            <div class="stat-value" id="totalBudget">—</div>
+            <div class="stat-note">Combined approved budgets</div>
+        </article>
+        <article class="stat-card">
+            <div class="stat-label">Total Expenses</div>
+            <div class="stat-value" id="totalExpenses">—</div>
+            <div class="stat-note">Recorded construction spending</div>
+        </article>
+        <article class="stat-card">
+            <div class="stat-label">Remaining Balance</div>
+            <div class="stat-value" id="remainingBalance">—</div>
+            <div class="stat-note">Budget after recorded expenses</div>
+        </article>
+        <article class="stat-card">
+            <div class="stat-label">Estimated Construction Cost</div>
+            <div class="stat-value" id="estimatedCost">—</div>
+            <div class="stat-note">Combined saved estimates</div>
+        </article>
+        <article class="stat-card">
+            <div class="stat-label">Budget Utilization</div>
+            <div class="stat-value" id="usedPercentage">—</div>
+            <div class="stat-note">Percentage of approved budget spent</div>
+        </article>
+    </section>
+
+    <h2 class="section-title">Performance Analytics</h2>
+    <section class="analytics-grid">
+        <article class="panel">
+            <div class="panel-heading">
+                <h3>Monthly Expense Trend</h3>
+                <span>Last 12 months</span>
+            </div>
+            <div class="chart" id="monthlyChart">
+                <div class="chart-empty">Loading monthly expenses...</div>
+            </div>
+        </article>
+
+        <article class="panel">
+            <div class="panel-heading">
+                <h3>Material Cost Breakdown</h3>
+                <span>By material</span>
+            </div>
+            <div class="material-list" id="materialBreakdown">
+                <div class="empty">Loading material data...</div>
+            </div>
+        </article>
+    </section>
+
+    <h2 class="section-title">Project Financial Reports</h2>
+    <section class="panel">
+        <div class="panel-heading">
+            <h3>Project-wise Financial Summary</h3>
+            <span id="projectCount">0 projects</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Project</th>
+                        <th>Type</th>
+                        <th>Location</th>
+                        <th>Budget</th>
+                        <th>Expenses</th>
+                        <th>Estimated Cost</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="projectTable">
+                    <tr><td colspan="7" class="empty">Loading project reports...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="footer">ARQVANTA · PROFESSIONAL PROJECT INTELLIGENCE</div>
+</main>
+
+<script src="../js/reports-analytics.js"></script>
+</body>
+</html>

@@ -1,0 +1,733 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARQVANTA | Create Project</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #0b1422;
+    --panel: #142238;
+    --gold: #d6b77a;
+    --white: #f7f5f0;
+    --muted: #91a0b3;
+    --line: rgba(255,255,255,.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 85% 10%,#1a2b40 0,transparent 34%),var(--bg);
+    color: var(--white);
+    font-family: "DM Sans",sans-serif;
+    padding: 28px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.top {
+    max-width: 1100px;
+    margin: auto auto 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--gold);
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    font: 20px "Playfair Display",serif;
+}
+
+.brand strong {
+    font-size: 12px;
+    letter-spacing: 1.4px;
+}
+
+.brand small {
+    display: block;
+    color: var(--gold);
+    font-size: 8px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.back {
+    font-size: 11px;
+    color: #c3ccd7;
+    border: 1px solid var(--line);
+    padding: 11px 16px;
+}
+
+.back:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.wrapper {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.heading {
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 2.2px;
+    font-weight: 700;
+}
+
+h1 {
+    font: clamp(32px,5vw,48px) "Playfair Display",serif;
+    margin: 12px 0;
+}
+
+h1 i {
+    color: var(--gold);
+    font-weight: 500;
+}
+
+.heading p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+    align-items: start;
+}
+
+.form-card,
+.side-card {
+    background: rgba(20,34,56,.92);
+    border: 1px solid var(--line);
+    padding: 28px;
+}
+
+.form-section {
+    padding-bottom: 25px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+}
+
+.form-section:last-of-type {
+    border: 0;
+    margin-bottom: 0;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.section-number {
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(214,183,122,.45);
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    font-size: 11px;
+}
+
+.section-title h2 {
+    font: 19px "Playfair Display",serif;
+}
+
+.section-title p {
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.field.full {
+    grid-column: 1/-1;
+}
+
+label {
+    display: block;
+    color: #c4ccd7;
+    font-size: 10px;
+    margin-bottom: 8px;
+}
+
+label span {
+    color: var(--gold);
+}
+
+input,
+select {
+    width: 100%;
+    height: 45px;
+    background: #0e1a2b;
+    border: 1px solid #2a3b50;
+    color: var(--white);
+    padding: 0 12px;
+    outline: none;
+    font: 11px "DM Sans",sans-serif;
+    border-radius: 2px;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(214,183,122,.08);
+}
+
+input::placeholder {
+    color: #68788c;
+}
+
+select option {
+    background: #142238;
+}
+
+.hint {
+    color: #718197;
+    font-size: 9px;
+    margin-top: 7px;
+    line-height: 1.5;
+}
+
+.submit-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.submit-note {
+    color: #8291a5;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.submit-btn {
+    border: 0;
+    background: var(--gold);
+    color: #101b2b;
+    padding: 15px 22px;
+    font-weight: 700;
+    font-size: 10px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.submit-btn:hover {
+    background: #ead7ad;
+    transform: translateY(-2px);
+}
+
+.submit-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.side-card {
+    position: sticky;
+    top: 20px;
+}
+
+.preview-label {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.preview-art {
+    height: 155px;
+    margin: 17px 0;
+    background:
+        linear-gradient(0deg,rgba(8,17,29,.4),rgba(8,17,29,.05)),
+        url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80") center/cover;
+}
+
+.side-card h3 {
+    font: 22px "Playfair Display",serif;
+    margin-bottom: 9px;
+}
+
+.side-card>p {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.checklist {
+    list-style: none;
+    margin-top: 22px;
+    display: grid;
+    gap: 14px;
+}
+
+.checklist li {
+    font-size: 10px;
+    color: #c3ccd7;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.checklist span {
+    color: var(--gold);
+}
+
+.tip {
+    margin-top: 24px;
+    padding: 14px;
+    border: 1px solid rgba(214,183,122,.2);
+    background: rgba(214,183,122,.05);
+    color: #aeb9c7;
+    font-size: 9px;
+    line-height: 1.7;
+}
+
+.tip strong {
+    color: var(--gold);
+    display: block;
+    margin-bottom: 5px;
+}
+
+.message {
+    display: none;
+    margin-bottom: 18px;
+    padding: 13px;
+    border: 1px solid rgba(120,190,140,.4);
+    color: #a7d6b0;
+    background: rgba(80,150,100,.08);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+@media(max-width:800px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .side-card {
+        position: static;
+    }
+
+    .preview-art {
+        height: 190px;
+    }
+}
+
+@media(max-width:520px) {
+    body {
+        padding: 18px;
+    }
+
+    .top {
+        margin-bottom: 30px;
+    }
+
+    .form-card,
+    .side-card {
+        padding: 19px;
+    }
+
+    .fields {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .submit-row {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .submit-btn {
+        width: 100%;
+    }
+
+    .back {
+        padding: 9px;
+        font-size: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="top">
+    <a class="brand" href="../index.html">
+        <span class="logo">MS</span>
+        <span>
+            <strong>ARQVANTA</strong>
+            <small>DESIGN YOUR LEGACY</small>
+        </span>
+    </a>
+
+    <a class="back" href="dashboard.html">← BACK TO DASHBOARD</a>
+</header>
+
+<main class="wrapper">
+
+    <div class="heading">
+        <div class="eyebrow">PROJECT MANAGEMENT / NEW PROJECT</div>
+        <h1>Create Your <i>Project.</i></h1>
+        <p>
+            Start your construction journey with a complete project profile.
+            Add your property, plot and investment details below.
+        </p>
+    </div>
+
+    <div class="layout">
+
+        <form class="form-card" id="projectForm">
+
+            <div id="successMessage" class="message" role="status" aria-live="polite"></div>
+
+            <!-- SECTION 01 -->
+            <section class="form-section">
+
+                <div class="section-title">
+                    <span class="section-number">01</span>
+                    <div>
+                        <h2>Project information</h2>
+                        <p>Give your construction project an identity</p>
+                    </div>
+                </div>
+
+                <div class="fields">
+
+                    <div class="field full">
+                        <label for="projectName">Project name <span>*</span></label>
+                        <input
+                            id="projectName"
+                            name="projectName"
+                            placeholder="e.g. My Dream Residence"
+                            required
+                            maxlength="80">
+                    </div>
+
+                    <div class="field">
+                        <label for="projectType">Construction type <span>*</span></label>
+                        <select id="projectType" required>
+                            <option value="">Select type</option>
+                            <option>Residential</option>
+                            <option>Commercial</option>
+                            <option>Industrial</option>
+                            <option>Infrastructure</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="floors">Planned floors</label>
+                        <select id="floors">
+                            <option value="1">Ground floor only</option>
+                            <option value="2">Ground + 1 floor</option>
+                            <option value="3">Ground + 2 floors</option>
+                            <option value="4">Ground + 3 floors</option>
+                            <option value="5">5 or more floors</option>
+                        </select>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECTION 02 -->
+            <section class="form-section">
+
+                <div class="section-title">
+                    <span class="section-number">02</span>
+                    <div>
+                        <h2>Property location</h2>
+                        <p>Where will your project be built?</p>
+                    </div>
+                </div>
+
+                <div class="fields">
+
+                    <div class="field">
+                        <label for="country">Country</label>
+                        <select id="country">
+                            <option>Pakistan</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="city">City <span>*</span></label>
+                        <select id="city" required>
+                            <option value="">Select city</option>
+                            <option>Islamabad</option>
+                            <option>Rawalpindi</option>
+                            <option>Lahore</option>
+                            <option>Karachi</option>
+                            <option>Faisalabad</option>
+                            <option>Multan</option>
+                            <option>Peshawar</option>
+                            <option>Quetta</option>
+                            <option>Gujranwala</option>
+                            <option>Sialkot</option>
+                            <option>Abbottabad</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="society">Society / Area</label>
+                        <input id="society" placeholder="e.g. DHA, Bahria Town">
+                    </div>
+
+                    <div class="field">
+                        <label for="phase">Phase / Block</label>
+                        <input id="phase" placeholder="e.g. Phase 5, Block C">
+                    </div>
+
+                    <div class="field full">
+                        <label for="plotNumber">Plot number / Address</label>
+                        <input id="plotNumber" placeholder="Enter plot number or property address">
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECTION 03 -->
+            <section class="form-section">
+
+                <div class="section-title">
+                    <span class="section-number">03</span>
+                    <div>
+                        <h2>Plot specifications</h2>
+                        <p>Define your available construction space</p>
+                    </div>
+                </div>
+
+                <div class="fields">
+
+                    <div class="field">
+                        <label for="plotSize">Plot size / area</label>
+                        <input id="plotSize" type="number" min="1" step="any" placeholder="e.g. 250">
+                    </div>
+
+                    <div class="field">
+                        <label for="unit">Measurement unit</label>
+                        <select id="unit">
+                            <option>Square Yards</option>
+                            <option>Square Feet</option>
+                            <option>Marla</option>
+                            <option>Kanal</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="width">Plot width (feet)</label>
+                        <input id="width" type="number" min="0" step="any" placeholder="e.g. 25">
+                    </div>
+
+                    <div class="field">
+                        <label for="length">Plot length (feet)</label>
+                        <input id="length" type="number" min="0" step="any" placeholder="e.g. 50">
+                    </div>
+
+                    <div class="field full">
+                        <p class="hint">
+                            Enter dimensions if known. These details will help with future 3D design and material calculations.
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECTION 04 -->
+            <section class="form-section">
+
+                <div class="section-title">
+                    <span class="section-number">04</span>
+                    <div>
+                        <h2>Investment plan</h2>
+                        <p>Set your expected construction budget</p>
+                    </div>
+                </div>
+
+                <div class="fields">
+
+                    <div class="field">
+                        <label for="budget">Estimated budget (PKR)</label>
+                        <input id="budget" type="number" min="0" step="1000" placeholder="e.g. 15000000">
+                    </div>
+
+                    <div class="field">
+                        <label for="startDate">Expected start date</label>
+                        <input id="startDate" type="date">
+                    </div>
+
+                </div>
+            </section>
+
+            <div class="submit-row">
+
+                <p class="submit-note">
+                    Your project details will be securely saved to the ARQVANTA database.
+                </p>
+
+                <button class="submit-btn" type="submit">
+                    CREATE PROJECT &nbsp; →
+                </button>
+
+            </div>
+
+        </form>
+
+        <!-- SIDE PREVIEW -->
+        <aside class="side-card">
+
+            <div class="preview-label">THE MS PROJECT WORKFLOW</div>
+
+            <div class="preview-art"></div>
+
+            <h3>From plot to <i style="color:#d6b77a">possibility.</i></h3>
+
+            <p>
+                Your project details will become the foundation for your complete construction planning experience.
+            </p>
+
+            <ul class="checklist">
+                <li><span>✦</span> Property and plot information</li>
+                <li><span>✦</span> Interactive 3D house design</li>
+                <li><span>✦</span> Construction material estimates</li>
+                <li><span>✦</span> Pakistan-based cost planning</li>
+                <li><span>✦</span> Project progress tracking</li>
+            </ul>
+
+            <div class="tip">
+                <strong>PRO TIP</strong>
+                Accurate plot dimensions help create a more useful house design and construction estimate.
+            </div>
+
+        </aside>
+
+    </div>
+</main>
+
+<script>
+const form = document.getElementById("projectForm");
+const API_URL = "../../backend/api/projects.php";
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    if (!form.reportValidity()) {
+        return;
+    }
+
+    const submitButton = form.querySelector('[type="submit"]');
+    const message = document.getElementById("successMessage");
+
+    const project = {
+        projectName: document.getElementById("projectName").value.trim(),
+        projectType: document.getElementById("projectType").value,
+        floors: Number(document.getElementById("floors").value),
+
+        country: document.getElementById("country").value,
+        city: document.getElementById("city").value,
+        society: document.getElementById("society").value.trim(),
+        phase: document.getElementById("phase").value.trim(),
+        plotNumber: document.getElementById("plotNumber").value.trim(),
+
+        plotSize: document.getElementById("plotSize").value,
+        unit: document.getElementById("unit").value,
+        width: document.getElementById("width").value,
+        length: document.getElementById("length").value,
+
+        budget: document.getElementById("budget").value,
+        startDate: document.getElementById("startDate").value
+    };
+
+    try {
+
+        submitButton.disabled = true;
+        submitButton.textContent = "SAVING PROJECT...";
+
+        message.style.display = "block";
+        message.textContent = "Connecting to database and saving your project...";
+        message.style.color = "#d6b77a";
+
+        const response = await fetch(API_URL, {
+            method: "POST",
+            credentials: "same-origin",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(project)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Project could not be saved.");
+        }
+
+        message.textContent =
+            "Project created successfully! Opening your dashboard...";
+
+        message.style.color = "#a7d6b0";
+
+        submitButton.textContent = "PROJECT SAVED";
+
+        setTimeout(function() {
+            window.location.href = "dashboard.html";
+        }, 1300);
+
+    } catch (error) {
+
+        console.error("Project save error:", error);
+
+        message.textContent = error.message;
+        message.style.color = "#ff9999";
+
+        submitButton.disabled = false;
+        submitButton.textContent = "CREATE PROJECT →";
+    }
+
+});
+</script>
+
+</body>
+</html>

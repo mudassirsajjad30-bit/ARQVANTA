@@ -1,0 +1,835 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARQVANTA | Professional Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+    <style>
+        :root {
+            --navy: #101d32;
+            --dark: #0a1423;
+            --gold: #d4af65;
+            --white: #f5f2eb;
+            --muted: #9ba9ba;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            background: #0a1423;
+            color: var(--white);
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        .dashboard-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 255px;
+            min-width: 255px;
+            background: #101d32;
+            border-right: 1px solid rgba(212,175,101,.18);
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            color: var(--gold);
+            padding: 5px 12px 30px;
+            line-height: 1.3;
+        }
+
+        .brand span {
+            display: block;
+            color: #fff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 9px;
+            letter-spacing: 3px;
+            margin-top: 5px;
+        }
+
+        .nav-label {
+            color: #718096;
+            font-size: 10px;
+            letter-spacing: 2px;
+            padding: 15px 12px 10px;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 14px;
+            border-radius: 10px;
+            color: #bdc8d5;
+            font-size: 13px;
+            margin: 3px 0;
+            transition: .3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(212,175,101,.13);
+            color: var(--gold);
+        }
+
+        .nav-icon { font-size: 18px; }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 25px;
+        }
+
+        .logout-link { color: #f0a2a2; }
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 30px 38px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .welcome small {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .welcome h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            margin: 7px 0;
+        }
+
+        .welcome h1 span { color: var(--gold); }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .date-display {
+            color: var(--muted);
+            font-size: 12px;
+            text-align: right;
+        }
+
+        .avatar {
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--gold);
+            color: var(--navy);
+            font-weight: 800;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            min-height: 250px;
+            padding: 35px;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(90deg,rgba(7,17,31,.96),rgba(7,17,31,.65)),
+                url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85') center/cover;
+            border: 1px solid rgba(212,175,101,.28);
+            margin-bottom: 30px;
+        }
+
+        .hero-content { max-width: 560px; }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 10px;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(27px,4vw,42px);
+            line-height: 1.2;
+            margin: 13px 0;
+        }
+
+        .hero p {
+            color: #c2cbd6;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 480px;
+        }
+
+        .gold-btn {
+            display: inline-block;
+            background: var(--gold);
+            color: #101d32;
+            padding: 13px 20px;
+            border-radius: 7px;
+            font-weight: 800;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin-top: 14px;
+            transition: .3s;
+        }
+
+        .gold-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212,175,101,.2);
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin: 30px 0 17px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            margin: 0;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 11px;
+            margin: 5px 0 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4,minmax(0,1fr));
+            gap: 17px;
+        }
+
+        .stat-card {
+            background: #14243a;
+            border: 1px solid rgba(212,175,101,.17);
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .stat-icon {
+            font-size: 23px;
+            margin-bottom: 14px;
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            font-size: 11px;
+            margin: 0 0 9px;
+        }
+
+        .stat-card h3 {
+            font-size: 23px;
+            color: var(--gold);
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(4,minmax(0,1fr));
+            gap: 17px;
+        }
+
+        .tool-card {
+            background: #14243a;
+            border: 1px solid rgba(212,175,101,.15);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: .3s;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+        }
+
+        .tool-image {
+            height: 125px;
+            overflow: hidden;
+        }
+
+        .tool-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .5s;
+        }
+
+        .tool-card:hover img { transform: scale(1.08); }
+
+        .tool-info { padding: 16px; }
+
+        .tool-info h3 {
+            font-size: 14px;
+            margin: 0 0 8px;
+        }
+
+        .tool-info p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .tool-link {
+            color: var(--gold);
+            display: inline-block;
+            margin-top: 13px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .recent-projects {
+            background: #101d32;
+            border: 1px solid rgba(212,175,101,.16);
+            padding: 23px;
+            border-radius: 16px;
+            min-height: 100px;
+        }
+
+        .assistant-panel {
+            margin-top: 25px;
+            padding: 23px;
+            border-radius: 16px;
+            background: linear-gradient(120deg,#172b43,#213751);
+            border: 1px solid rgba(212,175,101,.25);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .assistant-panel h3 {
+            font-family: 'Playfair Display',serif;
+            margin: 0 0 7px;
+            color: var(--gold);
+        }
+
+        .assistant-panel p {
+            color: #bdc8d5;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .footer {
+            color: #718096;
+            text-align: center;
+            padding: 30px 0 10px;
+            font-size: 11px;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 8px 12px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        @media(max-width:1100px) {
+            .stats-grid,.tools-grid {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+        }
+
+        @media(max-width:750px) {
+            .dashboard-wrapper { display: block; }
+
+            .sidebar {
+                display: none;
+                width: 100%;
+                min-width: 0;
+            }
+
+            .sidebar.open { display: flex; }
+
+            .main-content { padding: 20px 15px; }
+
+            .mobile-toggle { display: inline-block; }
+
+            .topbar { flex-wrap: wrap; }
+
+            .hero { padding: 25px 20px; }
+
+            .assistant-panel {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media(max-width:480px) {
+            .stats-grid,.tools-grid { grid-template-columns: 1fr; }
+            .welcome h1 { font-size: 23px; }
+            .date-display { display: none; }
+        }
+    
+        /* Sidebar navigation spacing fix */
+        .sidebar .nav-link {
+            display: flex !important;
+            align-items: center;
+            gap: 14px !important;
+            width: 100%;
+            min-height: 46px;
+            padding: 12px 15px;
+            box-sizing: border-box;
+            text-decoration: none;
+            white-space: normal;
+        }
+
+        .sidebar .nav-link .nav-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 22px;
+            width: 22px;
+        }
+
+        .sidebar .nav-link > span:not(.nav-icon) {
+            display: inline-block;
+            flex: 1;
+        }
+
+
+/* MS PRO SIDEBAR START */
+.sidebar {
+    width: 265px !important;
+    min-width: 265px !important;
+    height: 100vh;
+    padding: 25px 17px !important;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, #101d32 0%, #0b1526 100%) !important;
+    border-right: 1px solid rgba(214,183,122,.22);
+    overflow-y: auto;
+}
+
+.sidebar .brand {
+    padding: 5px 10px 25px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid rgba(214,183,122,.18);
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #ffffff;
+    line-height: 1.5;
+}
+
+.sidebar .brand span {
+    display: block;
+    color: #d6b77a;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.sidebar .nav-label {
+    display: block;
+    margin: 23px 10px 11px;
+    color: #d6b77a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.sidebar .nav-link {
+    display: flex !important;
+    align-items: center;
+    gap: 13px !important;
+    width: 100%;
+    min-height: 47px;
+    padding: 11px 13px !important;
+    margin: 3px 0;
+    box-sizing: border-box;
+    border-radius: 9px;
+    border-left: 3px solid transparent;
+    color: #c1cad6;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: normal;
+    transition: all .25s ease;
+}
+
+.sidebar .nav-link .nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 23px;
+    width: 23px;
+    font-size: 17px;
+}
+
+.sidebar .nav-link:hover {
+    color: #ffffff;
+    background: rgba(214,183,122,.10);
+    border-left-color: #d6b77a;
+    transform: translateX(3px);
+}
+
+.sidebar .nav-link.active {
+    color: #e4c98f;
+    background: linear-gradient(90deg, rgba(214,183,122,.19), rgba(214,183,122,.04));
+    border-left-color: #d6b77a;
+}
+
+.sidebar .sidebar-bottom {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(214,183,122,.18);
+}
+
+.sidebar .logout-link {
+    color: #d6b77a;
+}
+
+@media (max-width: 760px) {
+    .sidebar {
+        width: 265px !important;
+        min-width: 265px !important;
+    }
+}
+/* MS PRO SIDEBAR END */
+
+
+/* Premium SVG navigation icons */
+.sidebar .nav-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: #d6b77a;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    display: block;
+}
+
+.sidebar .nav-link:hover .nav-icon svg,
+.sidebar .nav-link.active .nav-icon svg {
+    stroke: #f2d69b;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            ARQVANTA
+            <span>BUILD BEYOND LIMITS</span>
+        </div>
+
+        <div class="nav-label">Main Menu</div>
+
+        <a href="dashboard.html" class="nav-link active">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></span>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="create-project.html" class="nav-link">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+            <span>Create Project</span>
+        </a>
+
+        <a href="../construction-planner.html" class="nav-link">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>
+            <span>3D House Designer</span>
+        </a>
+
+        <div class="nav-label">Construction Tools</div>
+
+        <a href="construction-timeline.html" class="nav-link">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2M5 4 3 6M19 4l2 2"/></svg></span>
+            <span>Construction Timeline</span>
+        </a>
+        <a href="cost-estimator.html" class="nav-link">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2m4 0h2M8 14h2m4 0h2M8 18h2m4 0h2"/></svg></span>
+            <span>Cost Estimator</span>
+        </a>
+
+        <a href="materials.html" class="nav-link">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg></span>
+            <span>Material Management</span>
+        </a>
+
+        <a href="budget-management.html" class="nav-link">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M7 15h3"/></svg></span>
+            <span>Budget & Expenses</span>
+        </a>
+
+        <a href="estimate-history.html" class="nav-link">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16V9m5 7V5m5 11v-4"/></svg></span>
+            <span>Estimate History</span>
+        </a>
+
+        <a href="budget-management.html" class="nav-link">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M7 15h3"/></svg></span>
+            <span>Budget & Expenses</span>
+        </a>
+
+        <a href="reports-analytics.html" class="nav-link">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></span>
+            <span>Reports</span>
+        </a>
+
+        <div class="sidebar-bottom">
+            <a href="../index.html" class="nav-link logout-link">
+                <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-2"/></svg></span>
+                <span>Logout / Home</span>
+            </a>
+        </div>
+</aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="welcome">
+                <button class="mobile-toggle" id="menuToggle">☰ Menu</button>
+                <small>ARQVANTA / WORKSPACE</small>
+                <h1>Welcome to <span>Dashboard</span></h1>
+            </div>
+
+            <div class="top-actions">
+                <div class="date-display">
+                    <div id="currentDate">Loading date...</div>
+                    <div id="currentTime">Loading time...</div>
+                </div>
+                <div class="avatar">MS</div>
+            </div>
+
+        </header>
+
+        <section class="hero">
+            <div class="hero-content">
+                <div class="eyebrow">YOUR CONSTRUCTION COMMAND CENTER</div>
+
+                <h2>Build Your Vision.<br>We Plan Every Detail.</h2>
+
+                <p>
+                    Manage your construction projects, explore intelligent
+                    design tools and bring your dream property to life
+                    with ARQVANTA.
+                </p>
+
+                <a href="create-project.html" class="gold-btn">
+                    + CREATE NEW PROJECT
+                </a>
+            </div>
+        </section>
+
+        <section>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Workspace Overview</h2>
+                    <p>Your construction activity at a glance.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">🏗️</div>
+                    <p>Total Projects</p>
+                    <h3 id="projectCount">0</h3>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <p>Total Project Budget</p>
+                    <h3 id="totalBudget">PKR 0</h3>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📐</div>
+                    <p>Design Workspace</p>
+                    <h3>3D Studio</h3>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🤖</div>
+                    <p>Smart Assistant</p>
+                    <h3>AI Ready</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Professional Tools</h2>
+                    <p>Everything you need to plan your next project.</p>
+                </div>
+            </div>
+
+            <div class="tools-grid">
+
+                <div class="tool-card">
+                    <div class="tool-image">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80" alt="3D House Design">
+                    </div>
+                    <div class="tool-info">
+                        <h3>3D House Designer</h3>
+                        <p>Explore your future home with an interactive design workspace.</p>
+                        <a href="../construction-planner.html" class="tool-link">OPEN DESIGNER →</a>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-image">
+                        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80" alt="Construction cost">
+                    </div>
+                    <div class="tool-info">
+                        <h3>Cost Estimator</h3>
+                        <p>Plan your construction budget and understand project costs.</p>
+                        <a href="cost-estimator.html" class="tool-link">OPEN ESTIMATOR &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-image">
+                        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=80" alt="Building materials">
+                    </div>
+                    <div class="tool-info">
+                        <h3>Material Management</h3>
+                          <p>Manage construction materials and their saved rates.</p>
+                          <a href="materials.html" class="tool-link">OPEN MATERIALS &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-image">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80" alt="Architecture">
+                    </div>
+                    <div class="tool-info">
+                        <h3>Project Overview</h3>
+                          <p>Review your saved construction projects and budgets.</p>
+                          <a href="#projectList" class="tool-link">VIEW PROJECTS &rarr;</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section>
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Construction Projects</h2>
+                    <p>View, edit and manage your saved projects.</p>
+                </div>
+
+                <a href="create-project.html" class="gold-btn">
+                    + NEW PROJECT
+                </a>
+            </div>
+
+            <div class="recent-projects" id="projectList">
+
+                <p style="color:#9ba9ba;text-align:center">
+                    Loading your projects...
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="assistant-panel">
+            <div>
+                <h3>✦ MS Smart Construction Assistant</h3>
+                <p>Your intelligent construction planning experience is coming soon.</p>
+            </div>
+
+            <span style="font-size:35px">🤖</span>
+        </section>
+
+        <footer class="footer">
+            © 2026 ARQVANTA. All Rights Reserved.
+            <br><br>
+            BUILD BEYOND LIMITS
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+    // Live date and time
+    function updateClock() {
+        const now = new Date();
+
+        const dateElement = document.getElementById("currentDate");
+        const timeElement = document.getElementById("currentTime");
+
+        if (dateElement) {
+            dateElement.textContent = now.toLocaleDateString("en-PK", {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+        }
+
+        if (timeElement) {
+            timeElement.textContent = now.toLocaleTimeString("en-PK");
+        }
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Mobile sidebar
+    document.getElementById("menuToggle")?.addEventListener("click", function () {
+        document.getElementById("sidebar")?.classList.toggle("open");
+    });
+</script>
+
+<!-- Project View, Edit and Delete System -->
+<script src="../js/project-manager.js"></script>
+
+</body>
+</html>

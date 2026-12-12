@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARQVANTA | Construction Timeline</title>
+    <link rel="stylesheet" href="../css/construction-timeline.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-mark">MS</div>
+        <div>
+            <h2>ARQVANTA</h2>
+            <span>BUILD BEYOND LIMITS</span>
+        </div>
+    </div>
+    <a href="dashboard.html" class="dashboard-link">← Dashboard</a>
+</header>
+
+<main class="container">
+
+    <section class="page-heading">
+        <span class="eyebrow">PROJECT MANAGEMENT CENTER</span>
+        <h1>Construction <span>Timeline</span></h1>
+        <p>Plan construction activities, monitor milestones and track project progress.</p>
+    </section>
+
+    <section class="project-panel">
+        <label for="projectSelect">SELECT CONSTRUCTION PROJECT</label>
+        <select id="projectSelect">
+            <option value="">Loading projects...</option>
+        </select>
+        <p id="pageMessage" class="message" aria-live="polite"></p>
+    </section>
+
+    <section class="stats-grid">
+        <article class="stat-card">
+            <span>Total Tasks</span>
+            <strong id="totalTasks">0</strong>
+            <small>Scheduled activities</small>
+        </article>
+        <article class="stat-card">
+            <span>Completed</span>
+            <strong id="completedTasks">0</strong>
+            <small>Finished activities</small>
+        </article>
+        <article class="stat-card">
+            <span>In Progress</span>
+            <strong id="activeTasks">0</strong>
+            <small>Currently active</small>
+        </article>
+        <article class="stat-card">
+            <span>Overall Progress</span>
+            <strong id="overallProgress">0%</strong>
+            <small>Average task completion</small>
+        </article>
+    </section>
+
+    <section class="content-panel">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">PROJECT SCHEDULING</span>
+                <h2 id="formHeading">Create Construction Task</h2>
+            </div>
+        </div>
+
+        <form id="taskForm">
+            <input type="hidden" id="taskId">
+
+            <div class="form-grid">
+                <div class="field full">
+                    <label for="taskName">Task Name *</label>
+                    <input id="taskName" type="text" maxlength="180"
+                        placeholder="e.g. Foundation and Excavation" required>
+                </div>
+
+                <div class="field full">
+                    <label for="taskDescription">Description</label>
+                    <textarea id="taskDescription" rows="3"
+                        placeholder="Describe the construction activity..."></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="startDate">Start Date</label>
+                    <input id="startDate" type="date">
+                </div>
+
+                <div class="field">
+                    <label for="dueDate">Due Date</label>
+                    <input id="dueDate" type="date">
+                </div>
+
+                <div class="field">
+                    <label for="taskStatus">Task Status</label>
+                    <select id="taskStatus">
+                        <option value="pending">Pending</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="taskPriority">Priority</label>
+                    <select id="taskPriority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="taskProgress">Progress (%)</label>
+                    <input id="taskProgress" type="number" min="0" max="100" value="0">
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="primary-btn" id="saveTaskBtn">+ ADD TASK</button>
+                <button type="button" class="secondary-btn" id="cancelEditBtn" hidden>Cancel Edit</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="content-panel timeline-panel">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">ACTIVITY OVERVIEW</span>
+                <h2>Construction Milestones</h2>
+            </div>
+            <span id="taskCountLabel" class="count-label">0 Tasks</span>
+        </div>
+
+        <div class="filter-row">
+            <label for="statusFilter">Filter Tasks:</label>
+            <select id="statusFilter">
+                <option value="all">All Tasks</option>
+                <option value="pending">Pending</option>
+                <option value="in_progress">In Progress</option>
+                <option value="completed">Completed</option>
+            </select>
+        </div>
+
+        <div id="timelineList" class="timeline-list">
+            <div class="empty-state">Select a project to view its construction timeline.</div>
+        </div>
+    </section>
+
+    <footer>
+        ARQVANTA · PROFESSIONAL PROJECT MANAGEMENT
+    </footer>
+
+</main>
+
+<script src="../js/construction-timeline.js"></script>
+</body>
+</html>

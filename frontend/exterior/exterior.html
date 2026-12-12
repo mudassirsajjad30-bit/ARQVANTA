@@ -1,0 +1,152 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARQVANTA | 3D Exterior Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/exterior.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="../index.html" class="brand">
+        <span class="brand-icon">MS</span>
+        <span>ARQVANTA<small>ARCHITECTURE STUDIO</small></span>
+    </a>
+    <div class="top-actions">
+        <span class="live-status"><i></i> 3D STUDIO ACTIVE</span>
+        <a href="../pages/dashboard.html" class="back-btn">← Dashboard</a>
+    </div>
+</header>
+
+<main class="layout">
+    <aside class="sidebar">
+        <div class="side-heading">
+            <span>DESIGN CONFIGURATION</span>
+            <h2>Exterior Studio</h2>
+            <p>Configure your future home.</p>
+        </div>
+
+        <section class="control-section">
+            <h3>01 / Plot Configuration</h3>
+            <label>Plot Size</label>
+            <select id="plotSize">
+                <option value="5">5 Marla</option>
+                <option value="10" selected>10 Marla</option>
+                <option value="1">1 Kanal</option>
+            </select>
+
+            <div class="two-fields">
+                <div>
+                    <label>Width (ft)</label>
+                    <input id="plotWidth" type="number" value="35" min="15" max="150">
+                </div>
+                <div>
+                    <label>Length (ft)</label>
+                    <input id="plotLength" type="number" value="70" min="20" max="200">
+                </div>
+            </div>
+
+            <label>Number of Floors</label>
+            <select id="floors">
+                <option value="1">Ground Floor</option>
+                <option value="2" selected>Ground + First</option>
+                <option value="3">Ground + 2 Floors</option>
+            </select>
+        </section>
+
+        <section class="control-section">
+            <h3>02 / Architectural Style</h3>
+            <label>House Design</label>
+            <select id="style">
+                <option value="modern">Modern Luxury</option>
+                <option value="minimal">Minimal Contemporary</option>
+                <option value="classic">Classic Modern</option>
+            </select>
+
+            <label>Exterior Wall Color</label>
+            <div class="color-row">
+                <button class="swatch active" data-color="#e9e4d9" style="background:#e9e4d9"></button>
+                <button class="swatch" data-color="#d1d1ca" style="background:#d1d1ca"></button>
+                <button class="swatch" data-color="#b6a18a" style="background:#b6a18a"></button>
+                <button class="swatch" data-color="#777b7d" style="background:#777b7d"></button>
+                <button class="swatch" data-color="#f5f2e9" style="background:#f5f2e9"></button>
+            </div>
+
+            <label>Accent Material Color</label>
+            <div class="color-row">
+                <button class="accent-swatch active" data-color="#443b32" style="background:#443b32"></button>
+                <button class="accent-swatch" data-color="#795b3e" style="background:#795b3e"></button>
+                <button class="accent-swatch" data-color="#252a30" style="background:#252a30"></button>
+                <button class="accent-swatch" data-color="#9c9b91" style="background:#9c9b91"></button>
+            </div>
+        </section>
+
+        <section class="control-section">
+            <h3>03 / Exterior Features</h3>
+            <label class="toggle-row">Balcony <input type="checkbox" id="balcony" checked><span class="switch"></span></label>
+            <label class="toggle-row">Boundary Wall <input type="checkbox" id="boundary" checked><span class="switch"></span></label>
+            <label class="toggle-row">Landscape Garden <input type="checkbox" id="garden" checked><span class="switch"></span></label>
+            <label class="toggle-row">Luxury Car <input type="checkbox" id="car" checked><span class="switch"></span></label>
+            <label class="toggle-row">Exterior Lights <input type="checkbox" id="lights"><span class="switch"></span></label>
+        </section>
+
+        <section class="control-section">
+            <h3>04 / Environment</h3>
+            <label>Lighting Environment</label>
+            <select id="environment">
+                <option value="day">Daylight</option>
+                <option value="sunset">Sunset</option>
+                <option value="night">Night</option>
+            </select>
+        </section>
+
+        <button class="primary-btn" id="updateBtn">UPDATE 3D DESIGN ↗</button>
+        <button class="reset-btn" id="resetBtn">Reset Design</button>
+    </aside>
+
+    <section class="workspace">
+        <div class="workspace-header">
+            <div>
+                <span class="eyebrow">MS ARCHITECTURAL VISUALIZER</span>
+                <h1>Your Future Home</h1>
+                <p>Explore your architectural concept in 3D.</p>
+            </div>
+            <div class="view-controls">
+                <button id="frontView">Front</button>
+                <button id="sideView">Side</button>
+                <button id="topView">Top</button>
+                <button id="resetCamera">Reset View</button>
+            </div>
+        </div>
+
+        <div class="scene-wrap">
+            <div id="loading" class="loading">Preparing your 3D architectural model...</div>
+            <div id="scene"></div>
+            <div class="scene-label">
+                <span>3D EXTERIOR PREVIEW</span>
+                <small>DRAG TO ROTATE · SCROLL TO ZOOM</small>
+            </div>
+            <div class="scene-bottom">
+                <span id="plotLabel">10 MARLA RESIDENCE</span>
+                <span id="floorLabel">2 FLOORS</span>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card"><span>PROPERTY TYPE</span><strong>Luxury Residence</strong></div>
+            <div class="info-card"><span>PLOT SIZE</span><strong id="areaLabel">2450 sq ft</strong></div>
+            <div class="info-card"><span>FLOORS</span><strong id="floorInfo">02 Levels</strong></div>
+            <div class="info-card"><span>DESIGN STYLE</span><strong id="styleLabel">Modern Luxury</strong></div>
+        </div>
+        <p class="disclaimer">Conceptual 3D visualization. Final construction dimensions, structural design and material specifications require approval from a qualified architect and engineer.</p>
+    </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="js/exterior.js"></script>
+</body>
+</html>

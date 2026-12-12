@@ -1,0 +1,24 @@
+﻿# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs and temporary files
+*.log
+.DS_Store
+Thumbs.db
+
+# Backup folders
+**/*BACKUP*/
+**/*-BACKUP/
+**/CLEANUP-QUARANTINE/
+
+# Temporary API testing scripts
+openai-connection-test.php
+openai-raw-test.php
+
+# Dependencies
+node_modules/
+vendor/

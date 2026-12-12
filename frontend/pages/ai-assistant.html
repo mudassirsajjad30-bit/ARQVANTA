@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARQVANTA | AI Assistant</title>
+    <link rel="stylesheet" href="../css/ai-assistant.css">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo">MS</div>
+            <div>
+                <h2>ARQVANTA</h2>
+                <span>BUILD BEYOND LIMITS</span>
+            </div>
+        </div>
+
+        <a href="dashboard.html" class="back-link">← Back to Dashboard</a>
+
+        <button class="new-chat" id="newChatBtn">+ New Conversation</button>
+
+        <div class="sidebar-label">AI ASSISTANT</div>
+        <div class="assistant-card">
+            <div class="assistant-icon">✦</div>
+            <div>
+                <strong>Construction Expert</strong>
+                <small>AI Powered Assistant</small>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <span class="online-dot"></span> Assistant Interface Ready
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <span class="eyebrow">INTELLIGENT CONSTRUCTION SYSTEM</span>
+                <h1>AI Construction Assistant</h1>
+            </div>
+            <div class="status"><span></span> Online</div>
+        </header>
+
+        <section class="chat-area">
+            <div class="welcome" id="welcome">
+                <div class="welcome-icon">✦</div>
+                <span class="eyebrow">WELCOME TO ARQVANTA AI</span>
+                <h2>Build Smarter.<br><span>Plan Better.</span></h2>
+                <p>Your intelligent construction companion for planning, materials, budgeting and building guidance in Pakistan.</p>
+
+                <div class="suggestions">
+                    <button class="suggestion" data-question="How many bricks are required for a 5 marla house?">
+                        <span>▦</span>
+                        <strong>Material Estimation</strong>
+                        <small>Calculate construction materials</small>
+                    </button>
+
+                    <button class="suggestion" data-question="Explain the construction process of a house in Pakistan.">
+                        <span>⌂</span>
+                        <strong>Construction Guide</strong>
+                        <small>Understand building stages</small>
+                    </button>
+
+                    <button class="suggestion" data-question="How can I manage my construction budget?">
+                        <span>◈</span>
+                        <strong>Budget Planning</strong>
+                        <small>Manage construction expenses</small>
+                    </button>
+
+                    <button class="suggestion" data-question="What materials are required for a house foundation?">
+                        <span>⌗</span>
+                        <strong>Building Materials</strong>
+                        <small>Explore construction materials</small>
+                    </button>
+                </div>
+            </div>
+
+            <div class="messages" id="messages"></div>
+        </section>
+
+        <footer class="chat-footer">
+            <div class="input-box">
+                <textarea id="messageInput" rows="1" placeholder="Ask anything about construction..."></textarea>
+                <button id="sendBtn" aria-label="Send message">➤</button>
+            </div>
+            <p>ARQVANTA AI • Construction guidance assistant</p>
+        </footer>
+    </main>
+</div>
+
+<script src="../js/ai-assistant.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARQVANTA | Cost Estimator</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#101d32;--dark:#0a1423;--gold:#d4af65;--white:#f5f2eb;--muted:#9ba9ba;--border:rgba(212,175,101,.18)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--dark);color:var(--white);font-family:'DM Sans',sans-serif}
+a{color:inherit;text-decoration:none}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:255px;min-width:255px;background:var(--navy);border-right:1px solid var(--border);padding:28px 18px;display:flex;flex-direction:column}
+.brand{font:800 23px 'Playfair Display',serif;color:var(--gold);padding:5px 12px 30px}
+.brand span{display:block;color:white;font:700 9px 'DM Sans',sans-serif;letter-spacing:3px;margin-top:5px}
+.nav-label{color:#718096;font-size:10px;letter-spacing:2px;padding:15px 12px 10px}
+.nav-link{display:flex;gap:12px;align-items:center;padding:13px 14px;border-radius:10px;color:#bdc8d5;font-size:13px;margin:3px 0}
+.nav-link:hover,.nav-link.active{background:rgba(212,175,101,.13);color:var(--gold)}
+.nav-icon{font-size:18px}
+.sidebar-bottom{margin-top:auto;padding-top:25px}
+.logout{color:#f0a2a2}
+main{flex:1;min-width:0;padding:35px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:800}
+h1{font:700 32px 'Playfair Display',serif;margin:7px 0}
+.gold{color:var(--gold)}
+.subtitle{color:var(--muted);font-size:13px;line-height:1.7}
+.back{border:1px solid var(--border);border-radius:9px;padding:11px 16px;color:var(--gold);font-size:12px}
+.panel{background:linear-gradient(145deg,#14243a,#0e192b);border:1px solid var(--border);border-radius:15px;padding:24px;margin-bottom:20px}
+.panel h2{font:700 20px 'Playfair Display',serif;margin:0 0 8px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.field label{display:block;font-size:12px;color:#c6d0dc;margin-bottom:8px}
+input,select{width:100%;background:#0a1423;color:white;border:1px solid var(--border);border-radius:9px;padding:13px;font:13px 'DM Sans',sans-serif;outline:none}
+input:focus,select:focus{border-color:var(--gold)}
+small.hint{display:block;color:var(--muted);font-size:10px;margin-top:7px;line-height:1.5}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+button{border:0;border-radius:9px;padding:13px 20px;font-weight:800;font-size:12px;cursor:pointer}
+.primary{background:var(--gold);color:#101d32}
+.secondary{background:transparent;border:1px solid var(--border);color:var(--gold)}
+.status{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:20px}
+.stat{background:linear-gradient(145deg,#14243a,#0e192b);border:1px solid var(--border);border-radius:13px;padding:19px}
+.stat small{color:var(--muted);font-size:11px}
+.stat strong{display:block;font:700 23px 'Playfair Display',serif;color:var(--gold);margin-top:9px;overflow-wrap:anywhere}
+.table-wrap{overflow-x:auto;margin-top:18px}
+table{width:100%;border-collapse:collapse;min-width:650px;font-size:12px}
+th{text-align:left;color:var(--gold);font-size:10px;letter-spacing:1px;padding:13px;border-bottom:1px solid var(--border)}
+td{padding:14px 13px;border-bottom:1px solid rgba(212,175,101,.10);color:#d5dce5}
+.badge{display:inline-block;padding:5px 8px;border-radius:6px;background:rgba(212,175,101,.10);color:var(--gold);font-size:10px}
+.warning{color:#f0c27a}
+.success{color:#9cdbb1}
+.empty{text-align:center;color:var(--muted);padding:25px}
+.note{font-size:11px;line-height:1.7;color:var(--muted);margin-top:15px}
+@media(max-width:850px){.layout{display:block}.sidebar{width:100%;min-width:0;padding:15px}.sidebar-bottom{margin-top:10px}main{padding:20px}.stats{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+    <div class="brand">ARQVANTA<span>BUILD BEYOND LIMITS</span></div>
+    <div class="nav-label">MAIN MENU</div>
+    <a href="dashboard.html" class="nav-link"><span class="nav-icon">⌂</span> Dashboard</a>
+    <a href="create-project.html" class="nav-link"><span class="nav-icon">＋</span> Create Project</a>
+    <a href="../construction-planner.html" class="nav-link"><span class="nav-icon">🏠</span> 3D House Designer</a>
+    <a href="cost-estimator.html" class="nav-link active"><span class="nav-icon">◈</span> Cost Estimator</a>
+    <a href="materials.html" class="nav-link"><span class="nav-icon">▤</span> Material Management</a>
+    <div class="sidebar-bottom"><a href="../index.html" class="nav-link logout">↪ Logout / Home</a></div>
+</aside>
+
+<main>
+    <div class="topbar">
+        <div>
+            <div class="eyebrow">CONSTRUCTION PLANNING SUITE</div>
+            <h1>Cost <span class="gold">Estimator</span></h1>
+            <div class="subtitle">Plan your construction budget with material rates stored in your database.</div>
+        </div>
+        <a class="back" href="dashboard.html">← Back to Dashboard</a>
+    </div>
+
+    <section class="panel">
+        <h2>Project <span class="gold">Specifications</span></h2>
+        <p class="subtitle">Enter your covered area and construction requirements to calculate an indicative estimate.</p>
+        <div class="form-grid">
+            <div class="field">
+                <label for="plotSize">Plot Size</label>
+                <select id="plotSize">
+                    <option value="5 Marla">5 Marla</option>
+                    <option value="10 Marla">10 Marla</option>
+                    <option value="1 Kanal">1 Kanal</option>
+                    <option value="Custom">Custom</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="projectId">Select Saved Project</label>
+                <select id="projectId" required>
+                    <option value="">Loading your projects...</option>
+                </select>
+                <small class="hint">Choose the project where this estimate will be saved.</small>
+            </div>
+            <div class="field">
+                <label for="city">Construction City</label>
+                <select id="city">
+                    <option value="Islamabad" selected>Islamabad</option>
+                    <option value="Rawalpindi">Rawalpindi</option>
+                    <option value="Lahore">Lahore</option>
+                    <option value="Karachi">Karachi</option>
+                    <option value="Peshawar">Peshawar</option>
+                    <option value="Quetta">Quetta</option>
+                    <option value="Multan">Multan</option>
+                    <option value="Faisalabad">Faisalabad</option>
+                </select>
+                <small class="hint">Rates load according to your selected city.</small>
+            </div>
+                <div class="field">
+                <label for="coveredArea">Total Covered Area (sq. ft.)</label>
+                <input id="coveredArea" type="number" min="1" max="1000000" step="1" placeholder="e.g. 2500">
+                <small class="hint">Enter the combined covered area of all floors, not the plot area.</small>
+            </div>
+            <div class="field">
+                <label for="floors">Number of Floors</label>
+                <select id="floors">
+                    <option value="1">Ground Floor</option>
+                    <option value="2">Ground + First</option>
+                    <option value="3">Ground + 2 Floors</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="constructionType">Construction Type</label>
+                <select id="constructionType">
+                    <option value="grey">Grey Structure</option>
+                    <option value="complete">Complete House</option>
+                </select>
+            </div>
+        </div>
+        <div class="actions">
+            <button class="primary" id="calculateBtn" type="button">CALCULATE ESTIMATE →</button>
+            <button class="secondary" id="resetBtn" type="button">RESET</button>
+        </div>
+        <div class="status" id="status" role="status">Loading material rates from database...</div>
+    </section>
+
+    <section id="results" hidden>
+        <div class="actions" style="margin-bottom:18px;">
+            <button class="primary" id="saveEstimateBtn" type="button">
+                SAVE ESTIMATE TO PROJECT
+            </button>
+        </div>
+        <div class="stats">
+            <div class="stat"><small>TOTAL ESTIMATED COST</small><strong id="materialCost">PKR 0</strong></div>
+            <div class="stat"><small>COVERED AREA</small><strong id="areaValue">0 sq. ft.</strong></div>
+            <div class="stat"><small>CONSTRUCTION TYPE</small><strong id="typeValue">—</strong></div>
+            <div class="stat"><small>CONSTRUCTION CITY</small><strong id="cityValue">Islamabad</strong></div>
+        </div>
+        <div class="panel">
+            <h2>Material Cost <span class="gold">Breakdown</span></h2>
+            <div class="subtitle">Rates are read from Material Management. Missing rates are clearly marked.</div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+    <tr>
+        <th>MATERIAL</th>
+        <th>QUANTITY</th>
+        <th>UNIT RATE</th>
+        <th>ESTIMATED COST</th>
+        <th>RATE SOURCE</th>
+        <th>RATE DATE</th>
+        <th>VERIFICATION</th>
+        <th>STATUS</th>
+    </tr>
+</thead>
+<tbody id="breakdownBody">
+    <tr><td colspan="8" class="empty">Calculate an estimate to see the breakdown.</td></tr>
+</tbody>
+                </table>
+            </div>
+            <div id="missingRates" class="status"></div>
+            <p class="note">Important: This is an approximate planning estimate, not a contractor quotation or structural engineering calculation. Actual quantities depend on drawings, structural design, specifications, wastage and site conditions. Labour and other factors are also indicative.</p>
+        </div>
+    </section>
+</main>
+</div>
+<script src="../js/cost-estimator.js"></script>
+</body>
+</html>

@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ARQVANTA | 3D Interior Designer</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+    --navy: #101d32;
+    --dark: #0a1423;
+    --gold: #d4af65;
+    --white: #ffffff;
+    --muted: #aab5c5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0a1423;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+.topbar {
+    height: 76px;
+    background: #101d32;
+    border-bottom: 1px solid rgba(212,175,101,.25);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+}
+
+.brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.brand span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #cbd3df;
+    margin-top: 3px;
+}
+
+.back-link {
+    color: white;
+    text-decoration: none;
+    border: 1px solid rgba(212,175,101,.5);
+    padding: 10px 18px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.back-link:hover {
+    background: var(--gold);
+    color: #101d32;
+}
+
+.page-heading {
+    padding: 28px 5% 20px;
+}
+
+.page-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(25px, 4vw, 36px);
+    color: var(--gold);
+    margin-bottom: 7px;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 18px;
+    padding: 0 5% 35px;
+}
+
+.sidebar {
+    background: #101d32;
+    border: 1px solid rgba(212,175,101,.2);
+    border-radius: 13px;
+    padding: 22px;
+    height: fit-content;
+}
+
+.control-section {
+    margin-bottom: 24px;
+}
+
+.control-section h3 {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 13px;
+}
+
+.control-section label {
+    display: block;
+    color: #dce3ed;
+    font-size: 12px;
+    margin: 12px 0 7px;
+}
+
+select,
+input[type="color"] {
+    width: 100%;
+    height: 40px;
+    background: #0a1423;
+    border: 1px solid #35445b;
+    border-radius: 6px;
+    color: white;
+    padding: 0 10px;
+    outline: none;
+}
+
+input[type="color"] {
+    padding: 4px;
+    cursor: pointer;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--gold);
+}
+
+.range-value {
+    color: var(--gold);
+    font-size: 12px;
+    float: right;
+}
+
+.check-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 11px 0;
+    color: #dce3ed;
+    font-size: 13px;
+}
+
+.check-row input {
+    accent-color: var(--gold);
+    width: 15px;
+    height: 15px;
+}
+
+.divider {
+    border: 0;
+    border-top: 1px solid rgba(255,255,255,.1);
+    margin: 20px 0;
+}
+
+.action-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 9px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--gold);
+    color: #101d32;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.action-btn:hover {
+    background: #f0cd83;
+}
+
+.action-btn.secondary {
+    background: #253650;
+    color: white;
+    border: 1px solid #46556b;
+}
+
+.viewer {
+    min-width: 0;
+    background: #101d32;
+    border: 1px solid rgba(212,175,101,.2);
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.viewer-toolbar {
+    min-height: 58px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    flex-wrap: wrap;
+}
+
+.viewer-toolbar strong {
+    color: var(--gold);
+    font-size: 14px;
+}
+
+.viewer-toolbar span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+#interiorCanvas {
+    width: 100%;
+    height: 650px;
+    display: block;
+    background: linear-gradient(180deg, #172b45, #91a3b7);
+}
+
+.viewer-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 18px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.status {
+    color: var(--gold);
+}
+
+#loadingMessage {
+    padding: 30px;
+    text-align: center;
+    color: var(--gold);
+    line-height: 1.7;
+}
+
+.info {
+    margin: 0 5% 35px;
+    background: rgba(212,175,101,.08);
+    border: 1px solid rgba(212,175,101,.2);
+    border-radius: 10px;
+    padding: 17px;
+    color: #cbd3df;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+@media(max-width: 850px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    #interiorCanvas {
+        height: 500px;
+    }
+}
+
+@media(max-width: 500px) {
+    .topbar {
+        padding: 0 4%;
+    }
+
+    .workspace {
+        padding: 0 4% 25px;
+    }
+
+    .page-heading {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    #interiorCanvas {
+        height: 400px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        ARQVANTA
+        <span>INTERIOR DESIGN STUDIO</span>
+    </div>
+
+    <a href="index.html" class="back-link">← Back to Home</a>
+</header>
+
+<section class="page-heading">
+    <h1>3D Interior Design Studio</h1>
+    <p>Design and explore your dream home's interior in an interactive 3D environment.</p>
+</section>
+
+<main class="workspace">
+
+    <aside class="sidebar">
+
+        <div class="control-section">
+            <h3>House Configuration</h3>
+
+            <label for="floorSelect">Select Floor</label>
+            <select id="floorSelect">
+                <option value="Ground Floor">Ground Floor</option>
+                <option value="First Floor">First Floor</option>
+                <option value="Second Floor">Second Floor</option>
+            </select>
+
+            <label for="roomStyle">Interior Style</label>
+            <select id="roomStyle">
+                <option value="modern">Modern Luxury</option>
+                <option value="classic">Contemporary Classic</option>
+                <option value="minimal">Minimalist</option>
+            </select>
+
+            <label for="floorMaterial">Floor Material</label>
+            <select id="floorMaterial">
+                <option value="marble">White Marble</option>
+                <option value="wood">Wood Flooring</option>
+                <option value="cream">Cream Tiles</option>
+            </select>
+        </div>
+
+        <hr class="divider">
+
+        <div class="control-section">
+            <h3>Interior Colors</h3>
+
+            <label for="wallColor">Wall Color</label>
+            <input type="color" id="wallColor" value="#e8e3d9">
+
+            <label for="sofaColor">Sofa Color</label>
+            <input type="color" id="sofaColor" value="#a78b68">
+
+            <label for="woodColor">Wood / Furniture Color</label>
+            <input type="color" id="woodColor" value="#765036">
+
+            <label for="lightColor">Lighting Color</label>
+            <input type="color" id="lightColor" value="#ffe0a1">
+        </div>
+
+        <hr class="divider">
+
+        <div class="control-section">
+            <h3>Interior Elements</h3>
+
+            <label class="check-row">
+                <input type="checkbox" id="showFurniture" checked>
+                Show Furniture
+            </label>
+
+            <label class="check-row">
+                <input type="checkbox" id="showWalls" checked>
+                Show Walls
+            </label>
+
+            <label class="check-row">
+                <input type="checkbox" id="showCeiling">
+                Show Ceiling
+            </label>
+
+            <label class="check-row">
+                <input type="checkbox" id="showLights" checked>
+                Show Ceiling Lights
+            </label>
+        </div>
+
+        <hr class="divider">
+
+        <div class="control-section">
+            <h3>Lighting Control</h3>
+
+            <label for="brightness">Interior Brightness
+                <span class="range-value" id="brightnessValue">1.0</span>
+            </label>
+
+            <input type="range" id="brightness" min="0.3" max="2" step="0.1" value="1">
+        </div>
+
+        <button class="action-btn" id="resetBtn">Reset Design</button>
+        <button class="action-btn secondary" id="topViewBtn">Top View</button>
+        <button class="action-btn secondary" id="frontViewBtn">Front View</button>
+    </aside>
+
+    <section class="viewer">
+
+        <div class="viewer-toolbar">
+            <strong id="floorHeading">GROUND FLOOR · INTERIOR VIEW</strong>
+            <span>INTERACTIVE 3D PREVIEW</span>
+        </div>
+
+        <div id="loadingMessage">Loading 3D Interior Designer...</div>
+        <canvas id="interiorCanvas"></canvas>
+
+        <div class="viewer-footer">
+            <span>Drag = Rotate | Scroll = Zoom | Right-click = Pan</span>
+            <span class="status" id="renderStatus">Preparing 3D Scene</span>
+        </div>
+
+    </section>
+
+</main>
+
+<div class="info">
+    <strong style="color:#d4af65;">Design Preview Note:</strong>
+    This is an interactive conceptual interior model. It helps explore room layouts,
+    furniture placement, colors and lighting. It is not a construction drawing or
+    an exact architectural plan.
+</div>
+
+<script>
+/* --------------------------------------------------
+   THREE.JS LOADER WITH MULTIPLE CDN FALLBACKS
+-------------------------------------------------- */
+
+function loadScript(url) {
+    return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = url;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error("Could not load: " + url));
+        document.head.appendChild(script);
+    });
+}
+
+async function loadThreeJS() {
+    const threeSources = [
+        "https://unpkg.com/three@0.128.0/build/three.min.js",
+        "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js",
+        "https://cdnjs.cloudflare.com/ajax/libs/three.js/128/three.min.js"
+    ];
+
+    const controlSources = [
+        "https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js",
+        "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"
+    ];
+
+    let loaded = false;
+
+    for (const url of threeSources) {
+        try {
+            await loadScript(url);
+            if (window.THREE) {
+                loaded = true;
+                break;
+            }
+        } catch (error) {
+            console.warn(error.message);
+        }
+    }
+
+    if (!loaded) {
+        throw new Error("Three.js library could not load.");
+    }
+
+    let controlsLoaded = false;
+
+    for (const url of controlSources) {
+        try {
+            await loadScript(url);
+            if (THREE.OrbitControls) {
+                controlsLoaded = true;
+                break;
+            }
+        } catch (error) {
+            console.warn(error.message);
+        }
+    }
+
+    if (!controlsLoaded) {
+        throw new Error("3D camera controls could not load.");
+    }
+}
+
+/* --------------------------------------------------
+   GLOBAL 3D VARIABLES
+-------------------------------------------------- */
+
+let scene;
+let camera;
+let renderer;
+let controls;
+
+let houseGroup;
+let furnitureGroup;
+let wallGroup;
+let ceilingGroup;
+let lightGroup;
+
+let ambientLight;
+let mainLight;
+let pointLights = [];
+
+let materials = {};
+
+const canvas = document.getElementById("interiorCanvas");
+
+/* --------------------------------------------------
+   MATERIAL HELPERS
+-------------------------------------------------- */
+
+function makeMaterial(color, roughness = 0.8, metalness = 0) {
+    return new THREE.MeshStandardMaterial({
+        color: color,
+        roughness: roughness,
+        metalness: metalness
+    });
+}
+
+function createBox(parent, width, height, depth, x, y, z, material) {
+    const geometry = new THREE.BoxGeometry(width, height, depth);
+    const mesh = new THREE.Mesh(geometry, material);
+
+    mesh.position.set(x, y, z);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+
+    parent.add(mesh);
+    return mesh;
+}
+
+function createCylinder(parent, radius, height, x, y, z, material) {
+    const geometry = new THREE.CylinderGeometry(radius, radius, height, 24);
+    const mesh = new THREE.Mesh(geometry, material);
+
+    mesh.position.set(x, y, z);
+    mesh.castShadow = true;
+    parent.add(mesh);
+
+    return mesh;
+}
+
+/* --------------------------------------------------
+   SCENE SETUP
+-------------------------------------------------- */
+
+function initializeScene() {
+
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color("#a9b9c9");
+
+    camera = new THREE.PerspectiveCamera(
+        45,
+        canvas.clientWidth / canvas.clientHeight,
+        0.1,
+        1000
+    );
+
+    camera.position.set(16, 13, 19);
+
+    renderer = new THREE.WebGLRenderer({
+        canvas: canvas,
+        antialias: true,
+        preserveDrawingBuffer: true
+    });
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputEncoding = THREE.sRGBEncoding;
+
+    controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.target.set(0, 1.2, 0);
+    controls.maxPolarAngle = Math.PI / 2.02;
+    controls.minDistance = 7;
+    controls.maxDistance = 35;
+
+    ambientLight = new THREE.AmbientLight("#ffffff", 0.7);
+    scene.add(ambientLight);
+
+    mainLight = new THREE.DirectionalLight("#fff0d5", 1.2);
+    mainLight.position.set(-8, 15, 10);
+    mainLight.castShadow = true;
+    scene.add(mainLight);
+
+    const ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(200, 200),
+        makeMaterial("#73818b")
+    );
+
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = -0.13;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    houseGroup = new THREE.Group();
+    scene.add(houseGroup);
+
+    buildInterior();
+
+    window.addEventListener("resize", resizeRenderer);
+
+    animate();
+}
+
+/* --------------------------------------------------
+   BUILD INTERIOR
+-------------------------------------------------- */
+
+function buildInterior() {
+
+    houseGroup.clear();
+
+    furnitureGroup = new THREE.Group();
+    wallGroup = new THREE.Group();
+    ceilingGroup = new THREE.Group();
+    lightGroup = new THREE.Group();
+
+    houseGroup.add(furnitureGroup);
+    houseGroup.add(wallGroup);
+    houseGroup.add(ceilingGroup);
+    houseGroup.add(lightGroup);
+
+    pointLights = [];
+
+    const wallColor = document.getElementById("wallColor").value;
+    const sofaColor = document.getElementById("sofaColor").value;
+    const woodColor = document.getElementById("woodColor").value;
+    const floorType = document.getElementById("floorMaterial").value;
+    const style = document.getElementById("roomStyle").value;
+
+    materials = {
+        wall: makeMaterial(wallColor),
+        sofa: makeMaterial(sofaColor),
+        wood: makeMaterial(woodColor),
+        darkWood: makeMaterial("#382719"),
+        white: makeMaterial("#f5f2eb"),
+        glass: new THREE.MeshStandardMaterial({
+            color: "#a9d9e8",
+            roughness: 0.15,
+            metalness: 0.15,
+            transparent: true,
+            opacity: 0.55
+        }),
+        black: makeMaterial("#252a30", 0.35),
+        gold: makeMaterial("#c8a35b", 0.35, 0.65)
+    };
+
+    let floorColor = "#e8e4dc";
+
+    if (floorType === "wood") floorColor = "#a77b52";
+    if (floorType === "cream") floorColor = "#d8c7a5";
+
+    const floor = createBox(
+        houseGroup, 18, 0.25, 14,
+        0, -0.05, 0,
+        makeMaterial(floorColor, 0.35)
+    );
+
+    floor.receiveShadow = true;
+
+    /* OUTER WALLS */
+
+    createBox(wallGroup, 18, 3.3, 0.22, 0, 1.65, -7, materials.wall);
+    createBox(wallGroup, 0.22, 3.3, 14, -9, 1.65, 0, materials.wall);
+    createBox(wallGroup, 0.22, 3.3, 14, 9, 1.65, 0, materials.wall);
+
+    createBox(wallGroup, 5, 3.3, 0.22, -6.5, 1.65, 7, materials.wall);
+    createBox(wallGroup, 5, 3.3, 0.22, 6.5, 1.65, 7, materials.wall);
+
+    /* ROOM PARTITIONS */
+
+    createBox(wallGroup, 0.15, 3.3, 6, 0, 1.65, -4, materials.wall);
+    createBox(wallGroup, 6, 3.3, 0.15, 5.8, 1.65, 0, materials.wall);
+
+    /* WINDOWS */
+
+    const windowFrame = materials.darkWood;
+
+    function makeWindow(x, y, z, width, height, rotation = 0) {
+
+        const group = new THREE.Group();
+
+        const glass = createBox(
+            group, width, height, 0.08,
+            0, 0, 0, materials.glass
+        );
+
+        const top = createBox(
+            group, width + 0.12, 0.09, 0.16,
+            0, height / 2, 0, windowFrame
+        );
+
+        const bottom = createBox(
+            group, width + 0.12, 0.09, 0.16,
+            0, -height / 2, 0, windowFrame
+        );
+
+        createBox(group, 0.08, height, 0.16, -width / 2, 0, 0, windowFrame);
+        createBox(group, 0.08, height, 0.16, width / 2, 0, 0, windowFrame);
+        createBox(group, 0.055, height, 0.16, 0, 0, 0, windowFrame);
+
+        group.position.set(x, y, z);
+        group.rotation.y = rotation;
+
+        furnitureGroup.add(group);
+    }
+
+    makeWindow(-4.5, 2.0, -6.86, 3.0, 1.5);
+    makeWindow(4.0, 2.0, -6.86, 2.5, 1.5);
+    makeWindow(-8.86, 2.0, 1.2, 2.5, 1.5, Math.PI / 2);
+
+    /* LOUNGE SOFA */
+
+    createBox(
+        furnitureGroup, 4.4, 0.55, 1.25,
+        -4.4, 0.5, 3.8, materials.sofa
+    );
+
+    createBox(
+        furnitureGroup, 4.4, 1.0, 0.35,
+        -4.4, 0.95, 4.25, materials.sofa
+    );
+
+    for (let i = 0; i < 3; i++) {
+        createBox(
+            furnitureGroup, 1.25, 0.55, 0.25,
+            -5.8 + i * 1.4, 1.0, 3.3,
+            makeMaterial("#d7c5ad")
+        );
+    }
+
+    /* SOFA SIDE TABLE */
+
+    createBox(
+        furnitureGroup, 1.0, 0.12, 0.8,
+        -7.1, 0.65, 2.0, materials.wood
+    );
+
+    createBox(
+        furnitureGroup, 0.12, 0.65, 0.12,
+        -7.1, 0.3, 2.0, materials.darkWood
+    );
+
+    /* CENTER TABLE */
+
+    createBox(
+        furnitureGroup, 2.3, 0.18, 1.1,
+        -4.3, 0.45, 1.3, materials.wood
+    );
+
+    for (let x of [-5.2, -3.4]) {
+        for (let z of [0.95, 1.65]) {
+            createBox(
+                furnitureGroup, 0.1, 0.45, 0.1,
+                x, 0.2, z, materials.darkWood
+            );
+        }
+    }
+
+    /* TV WALL AND TV */
+
+    createBox(
+        furnitureGroup, 4.5, 2.6, 0.15,
+        -4.3, 1.55, -6.65, materials.wood
+    );
+
+    createBox(
+        furnitureGroup, 3.0, 1.65, 0.12,
+        -4.3, 2.0, -6.5, materials.black
+    );
+
+    createBox(
+        furnitureGroup, 2.8, 0.12, 0.15,
+        -4.3, 1.0, -6.35, materials.gold
+    );
+
+    /* BEDROOM BED */
+
+    createBox(
+        furnitureGroup, 4.0, 0.45, 3.0,
+        4.8, 0.42, 3.0, materials.darkWood
+    );
+
+    createBox(
+        furnitureGroup, 4.0, 0.3, 3.0,
+        4.8, 0.78, 3.0, materials.white
+    );
+
+    createBox(
+        furnitureGroup, 4.0, 1.8, 0.2,
+        4.8, 1.0, 4.55, materials.wood
+    );
+
+    /* PILLOWS */
+
+    for (let x of [3.6, 5.6]) {
+        createBox(
+            furnitureGroup, 1.2, 0.22, 0.65,
+            x, 1.05, 4.0,
+            makeMaterial("#e5dfd5")
+        );
+    }
+
+    /* BEDROOM SIDE TABLES */
+
+    for (let x of [2.25, 7.35]) {
+        createBox(
+            furnitureGroup, 0.85, 0.7, 0.75,
+            x, 0.45, 4.0, materials.wood
+        );
+    }
+
+    /* WARDROBE */
+
+    createBox(
+        furnitureGroup, 3.0, 2.6, 0.8,
+        7.5, 1.35, -5.7, materials.wood
+    );
+
+    for (let x of [6.8, 7.5, 8.2]) {
+        createBox(
+            furnitureGroup, 0.025, 2.4, 0.03,
+            x, 1.35, -5.25, materials.gold
+        );
+    }
+
+    /* KITCHEN CABINETS */
+
+    createBox(
+        furnitureGroup, 6.0, 0.8, 0.8,
+        -4.8, 0.45, -4.7, materials.wood
+    );
+
+    createBox(
+        furnitureGroup, 6.0, 0.16, 0.95,
+        -4.8, 0.95, -4.7, materials.white
+    );
+
+    createBox(
+        furnitureGroup, 6.0, 1.0, 0.45,
+        -4.8, 2.2, -6.2, materials.wood
+    );
+
+    /* KITCHEN ISLAND */
+
+    createBox(
+        furnitureGroup, 3.2, 0.95, 1.5,
+        -1.0, 0.55, -1.0, materials.white
+    );
+
+    createBox(
+        furnitureGroup, 3.3, 0.12, 1.6,
+        -1.0, 1.08, -1.0, materials.gold
+    );
+
+    /* DINING TABLE */
+
+    createBox(
+        furnitureGroup, 2.8, 0.15, 1.5,
+        3.8, 0.9, -2.0, materials.wood
+    );
+
+    for (let x of [2.7, 4.9]) {
+        for (let z of [-2.5, -1.5]) {
+            createBox(
+                furnitureGroup, 0.12, 0.85, 0.12,
+                x, 0.42, z, materials.darkWood
+            );
+        }
+    }
+
+    /* DINING CHAIRS */
+
+    for (let x of [2.8, 4.8]) {
+        createBox(
+            furnitureGroup, 0.8, 0.55, 0.75,
+            x, 0.45, -3.15, materials.sofa
+        );
+
+        createBox(
+            furnitureGroup, 0.8, 1.0, 0.15,
+            x, 0.85, -3.45, materials.sofa
+        );
+    }
+
+    /* DECORATIVE PLANTS */
+
+    function makePlant(x, z) {
+
+        const pot = createCylinder(
+            furnitureGroup, 0.32, 0.5,
+            x, 0.25, z, materials.wood
+        );
+
+        const stem = createCylinder(
+            furnitureGroup, 0.07, 1.1,
+            x, 0.95, z, makeMaterial("#526d3d")
+        );
+
+        const leaves = new THREE.Mesh(
+            new THREE.SphereGeometry(0.55, 16, 16),
+            makeMaterial("#4b8052")
+        );
+
+        leaves.position.set(x, 1.6, z);
+        leaves.scale.set(1, 1.2, 1);
+        leaves.castShadow = true;
+
+        furnitureGroup.add(leaves);
+    }
+
+    makePlant(-7.7, -5.6);
+    makePlant(7.7, 5.5);
+
+    /* LIGHT FIXTURES */
+
+    for (let x of [-5.5, 0, 5.5]) {
+        for (let z of [-4.5, 3.5]) {
+
+            const bulb = new THREE.Mesh(
+                new THREE.SphereGeometry(0.13, 16, 16),
+                new THREE.MeshStandardMaterial({
+                    color: "#ffe5b0",
+                    emissive: "#ffc96d",
+                    emissiveIntensity: 1
+                })
+            );
+
+            bulb.position.set(x, 3.05, z);
+            lightGroup.add(bulb);
+
+            const point = new THREE.PointLight("#ffe0a1", 0.7, 8);
+            point.position.set(x, 2.9, z);
+            lightGroup.add(point);
+
+            pointLights.push(point);
+        }
+    }
+
+    /* CEILING */
+
+    createBox(
+        ceilingGroup, 18, 0.15, 14,
+        0, 3.35, 0, materials.white
+    );
+
+    /* STYLE DETAILS */
+
+    if (style === "classic") {
+        createBox(
+            furnitureGroup, 4.8, 0.08, 0.08,
+            -4.3, 2.9, -6.45, materials.gold
+        );
+    }
+
+    if (style === "minimal") {
+        createBox(
+            furnitureGroup, 2.5, 0.05, 0.05,
+            -4.3, 2.7, -6.42, materials.white
+        );
+    }
+
+    updateVisibility();
+}
+
+/* --------------------------------------------------
+   SHOW / HIDE ELEMENTS
+-------------------------------------------------- */
+
+function updateVisibility() {
+
+    furnitureGroup.visible =
+        document.getElementById("showFurniture").checked;
+
+    wallGroup.visible =
+        document.getElementById("showWalls").checked;
+
+    ceilingGroup.visible =
+        document.getElementById("showCeiling").checked;
+
+    lightGroup.visible =
+        document.getElementById("showLights").checked;
+}
+
+/* --------------------------------------------------
+   CAMERA VIEWS
+-------------------------------------------------- */
+
+function topView() {
+    camera.position.set(0, 24, 0.1);
+    controls.target.set(0, 0, 0);
+    controls.update();
+}
+
+function frontView() {
+    camera.position.set(0, 9, 24);
+    controls.target.set(0, 1.2, 0);
+    controls.update();
+}
+
+function resetCamera() {
+    camera.position.set(16, 13, 19);
+    controls.target.set(0, 1.2, 0);
+    controls.update();
+}
+
+/* --------------------------------------------------
+   RENDER LOOP
+-------------------------------------------------- */
+
+function animate() {
+    requestAnimationFrame(animate);
+
+    if (controls) controls.update();
+
+    renderer.render(scene, camera);
+}
+
+function resizeRenderer() {
+    if (!renderer || !camera) return;
+
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(width, height);
+}
+
+/* --------------------------------------------------
+   UI EVENTS
+-------------------------------------------------- */
+
+document.getElementById("floorSelect").addEventListener("change", function() {
+    document.getElementById("floorHeading").textContent =
+        this.value.toUpperCase() + " · INTERIOR VIEW";
+});
+
+document.getElementById("roomStyle").addEventListener("change", buildInterior);
+document.getElementById("floorMaterial").addEventListener("change", buildInterior);
+
+document.getElementById("wallColor").addEventListener("input", buildInterior);
+document.getElementById("sofaColor").addEventListener("input", buildInterior);
+document.getElementById("woodColor").addEventListener("input", buildInterior);
+document.getElementById("lightColor").addEventListener("input", function() {
+
+    const color = this.value;
+
+    pointLights.forEach(light => {
+        light.color.set(color);
+    });
+});
+
+["showFurniture", "showWalls", "showCeiling", "showLights"].forEach(id => {
+    document.getElementById(id).addEventListener("change", updateVisibility);
+});
+
+document.getElementById("brightness").addEventListener("input", function() {
+
+    const value = Number(this.value);
+
+    document.getElementById("brightnessValue").textContent =
+        value.toFixed(1);
+
+    ambientLight.intensity = 0.7 * value;
+    mainLight.intensity = 1.2 * value;
+
+    pointLights.forEach(light => {
+        light.intensity = 0.7 * value;
+    });
+});
+
+document.getElementById("resetBtn").addEventListener("click", function() {
+
+    document.getElementById("wallColor").value = "#e8e3d9";
+    document.getElementById("sofaColor").value = "#a78b68";
+    document.getElementById("woodColor").value = "#765036";
+    document.getElementById("lightColor").value = "#ffe0a1";
+
+    document.getElementById("floorMaterial").value = "marble";
+    document.getElementById("roomStyle").value = "modern";
+
+    document.getElementById("showFurniture").checked = true;
+    document.getElementById("showWalls").checked = true;
+    document.getElementById("showCeiling").checked = false;
+    document.getElementById("showLights").checked = true;
+
+    document.getElementById("brightness").value = 1;
+    document.getElementById("brightnessValue").textContent = "1.0";
+
+    buildInterior();
+    ambientLight.intensity = 0.7;
+    mainLight.intensity = 1.2;
+    resetCamera();
+});
+
+document.getElementById("topViewBtn").addEventListener("click", topView);
+document.getElementById("frontViewBtn").addEventListener("click", frontView);
+
+/* --------------------------------------------------
+   START APPLICATION
+-------------------------------------------------- */
+
+async function startInteriorDesigner() {
+
+    try {
+        await loadThreeJS();
+
+        document.getElementById("loadingMessage").style.display = "none";
+
+        initializeScene();
+
+        document.getElementById("renderStatus").textContent =
+            "3D Interior Ready";
+
+    } catch (error) {
+
+        console.error(error);
+
+        document.getElementById("loadingMessage").innerHTML =
+            "3D library could not load.<br><br>" +
+            "Please check your internet connection and refresh this page.<br>" +
+            "If the problem continues, we can install the 3D library locally.";
+
+        document.getElementById("renderStatus").textContent =
+            "Library loading failed";
+    }
+}
+
+startInteriorDesigner();
+
+</script>
+
+</body>
+</html>

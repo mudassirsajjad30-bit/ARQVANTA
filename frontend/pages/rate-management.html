@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARQVANTA | Material Rate Management</title>
+
+<style>
+:root {
+    --navy: #101a2b;
+    --navy-light: #192940;
+    --gold: #d5ad60;
+    --gold-light: #f0d69b;
+    --background: #f3f5f8;
+    --text: #253247;
+    --muted: #7b8798;
+    --white: #ffffff;
+    --border: #e4e8ef;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+.topbar {
+    background: var(--navy);
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    border-bottom: 3px solid var(--gold);
+}
+.brand {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+.brand span {
+    display: block;
+    color: var(--gold);
+    font-size: 10px;
+    margin-top: 5px;
+    letter-spacing: 2px;
+}
+.back-link {
+    color: var(--gold-light);
+    text-decoration: none;
+    font-size: 13px;
+}
+.container {
+    max-width: 1250px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+.heading {
+    margin-bottom: 25px;
+}
+.heading h1 {
+    margin: 0 0 9px;
+    color: var(--navy);
+    font-size: 28px;
+}
+.heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 25px;
+}
+.stat, .panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(16,26,43,.04);
+}
+.stat {
+    padding: 20px;
+}
+.stat small {
+    color: var(--muted);
+    font-size: 12px;
+}
+.stat strong {
+    display: block;
+    color: var(--navy);
+    font-size: 27px;
+    margin-top: 9px;
+}
+.panel {
+    padding: 25px;
+    margin-bottom: 22px;
+}
+.panel h2 {
+    font-size: 18px;
+    color: var(--navy);
+    margin: 0 0 20px;
+}
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+.field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #46546a;
+}
+.field input, .field select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce2eb;
+    border-radius: 7px;
+    background: white;
+    font-size: 14px;
+    outline: none;
+}
+.field input:focus, .field select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(213,173,96,.13);
+}
+.full { grid-column: 1 / -1; }
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+.btn {
+    border: 0;
+    border-radius: 7px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+}
+.btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+}
+.btn-secondary {
+    background: var(--navy);
+    color: white;
+}
+.btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+.message {
+    display: none;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.message.success {
+    display: block;
+    color: #17633b;
+    background: #e8f7ee;
+}
+.message.error {
+    display: block;
+    color: #9d2929;
+    background: #fff0f0;
+}
+.table-wrap { overflow-x: auto; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+}
+th, td {
+    text-align: left;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+th {
+    background: #f6f7f9;
+    color: #566276;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+td { color: #36445a; }
+.status {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 20px;
+    background: #f1f2f5;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+.empty {
+    text-align: center;
+    padding: 28px;
+    color: var(--muted);
+}
+.note {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+@media(max-width:700px) {
+    .stats { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .full { grid-column: auto; }
+    .panel { padding: 17px; }
+    .heading h1 { font-size: 23px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        ARQVANTA
+        <span>BUILD BEYOND LIMITS</span>
+    </div>
+    <a class="back-link" href="dashboard.html">← Back to Dashboard</a>
+</header>
+
+<main class="container">
+
+    <section class="heading">
+        <h1>Material Rate Management</h1>
+        <p>Manage city-wise construction material prices, sources and verification records.</p>
+    </section>
+
+    <section class="stats">
+        <div class="stat">
+            <small>Total Materials</small>
+            <strong id="totalMaterials">0</strong>
+        </div>
+        <div class="stat">
+            <small>Rates Available</small>
+            <strong id="ratesAvailable">0</strong>
+        </div>
+        <div class="stat">
+            <small>Selected City</small>
+            <strong id="selectedCity">Islamabad</strong>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Add New Material Rate</h2>
+
+        <div id="message" class="message" role="status"></div>
+
+        <form id="rateForm">
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="city">City *</label>
+                    <input id="city" name="city" value="Islamabad"
+                           maxlength="100" required>
+                </div>
+
+                <div class="field">
+                    <label for="materialId">Select Material *</label>
+                    <select id="materialId" name="materialId" required>
+                        <option value="">Loading materials...</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="unitPrice">Unit Price (PKR) *</label>
+                    <input id="unitPrice" name="unitPrice"
+                           type="number" min="0.01" max="100000000"
+                           step="0.01" placeholder="e.g. 1500" required>
+                </div>
+
+                <div class="field">
+                    <label for="rateDate">Rate Date *</label>
+                    <input id="rateDate" name="rateDate"
+                           type="date" required>
+                </div>
+
+                <div class="field">
+                    <label for="sourceName">Source / Supplier Name *</label>
+                    <input id="sourceName" name="sourceName"
+                           maxlength="180" placeholder="e.g. Supplier name or PBS"
+                           required>
+                </div>
+
+                <div class="field">
+                    <label for="verificationStatus">Verification Status *</label>
+                    <select id="verificationStatus" name="verificationStatus" required>
+                        <option value="indicative">Indicative</option>
+                        <option value="published">Published</option>
+                        <option value="official">Official</option>
+                        <option value="supplier_verified">Supplier Verified</option>
+                    </select>
+                </div>
+
+                <div class="field full">
+                    <label for="sourceUrl">Source URL (Optional)</label>
+                    <input id="sourceUrl" name="sourceUrl"
+                           type="url" placeholder="https://example.com">
+                </div>
+
+                <div class="field full">
+                    <label for="notes">Notes (Optional)</label>
+                    <input id="notes" name="notes"
+                           maxlength="2000"
+                           placeholder="Rate details, quality, brand or other information">
+                </div>
+
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-primary" id="saveButton" type="submit">
+                    Save Material Rate
+                </button>
+                <button class="btn btn-secondary" type="button" id="refreshButton">
+                    Refresh Rates
+                </button>
+            </div>
+        </form>
+
+        <p class="note">
+            Important: Enter genuine rates from a reliable source. Select
+            Supplier Verified only after confirming the price directly with
+            the supplier. Previous rate records are preserved.
+        </p>
+    </section>
+
+    <section class="panel">
+        <h2>City-wise Material Rates</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Material</th>
+                        <th>Category</th>
+                        <th>Unit</th>
+                        <th>Price (PKR)</th>
+                        <th>Source</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="ratesTable">
+                    <tr><td colspan="7" class="empty">Loading rates...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<script>
+"use strict";
+
+const API_URL = "../../backend/api/material-rates.php";
+
+const form = document.getElementById("rateForm");
+const cityInput = document.getElementById("city");
+const materialSelect = document.getElementById("materialId");
+const tableBody = document.getElementById("ratesTable");
+const messageBox = document.getElementById("message");
+const saveButton = document.getElementById("saveButton");
+
+let materials = [];
+let editingRateId = null;
+
+function showMessage(message, type) {
+    messageBox.textContent = message;
+    messageBox.className = "message " + type;
+}
+
+function clearMessage() {
+    messageBox.textContent = "";
+    messageBox.className = "message";
+}
+
+function addCell(row, value) {
+    const cell = document.createElement("td");
+    cell.textContent = value ?? "";
+    row.appendChild(cell);
+    return cell;
+}
+
+function formatPrice(value) {
+    if (value === null || value === undefined) return "Not added";
+
+    return "Rs. " + Number(value).toLocaleString("en-PK", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+function createButton(text, className, callback) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = text;
+    button.className = className;
+    button.addEventListener("click", callback);
+    return button;
+}
+
+function populateMaterials() {
+    materialSelect.replaceChildren();
+
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "Choose a material";
+    materialSelect.appendChild(placeholder);
+
+    materials.forEach(material => {
+        const option = document.createElement("option");
+        option.value = material.id;
+        option.textContent =
+            material.material_name + " (" + material.unit + ")";
+        materialSelect.appendChild(option);
+    });
+}
+
+// Create the history section without changing the existing page design.
+function createHistorySection() {
+    const main = document.querySelector("main");
+
+    const section = document.createElement("section");
+    section.className = "panel";
+    section.id = "rateHistorySection";
+
+    const heading = document.createElement("h2");
+    heading.textContent = "Complete Material Rate History";
+    section.appendChild(heading);
+
+    const description = document.createElement("p");
+    description.className = "note";
+    description.textContent =
+        "All saved rate records for the selected city. Previous records are preserved.";
+    section.appendChild(description);
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "table-wrap";
+
+    const table = document.createElement("table");
+    const thead = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+
+    [
+        "Material",
+        "Category",
+        "Unit",
+        "Price (PKR)",
+        "Source",
+        "Date",
+        "Status",
+        "Action"
+    ].forEach(label => {
+        const th = document.createElement("th");
+        th.textContent = label;
+        headerRow.appendChild(th);
+    });
+
+    thead.appendChild(headerRow);
+
+    const tbody = document.createElement("tbody");
+    tbody.id = "historyTable";
+
+    const loadingRow = document.createElement("tr");
+    const loadingCell = document.createElement("td");
+    loadingCell.colSpan = 8;
+    loadingCell.className = "empty";
+    loadingCell.textContent = "Loading history...";
+    loadingRow.appendChild(loadingCell);
+    tbody.appendChild(loadingRow);
+
+    table.append(thead, tbody);
+    wrapper.appendChild(table);
+    section.appendChild(wrapper);
+    main.appendChild(section);
+}
+
+// Add an Action column to the existing latest rates table.
+function addLatestActionHeader() {
+    const headerRow = document.querySelector("#ratesTable")
+        ?.closest("table")
+        ?.querySelector("thead tr");
+
+    if (!headerRow || headerRow.querySelector(".action-heading")) return;
+
+    const th = document.createElement("th");
+    th.textContent = "Action";
+    th.className = "action-heading";
+    headerRow.appendChild(th);
+}
+
+function addEditButton(row, rateId) {
+    const cell = document.createElement("td");
+
+    if (rateId) {
+        cell.appendChild(
+            createButton("Edit", "btn btn-secondary", () => editRate(rateId))
+        );
+    } else {
+        cell.textContent = "—";
+    }
+
+    row.appendChild(cell);
+}
+
+async function loadHistory() {
+    const historyBody = document.getElementById("historyTable");
+    const city = cityInput.value.trim();
+
+    historyBody.replaceChildren();
+
+    try {
+        const response = await fetch(
+            API_URL + "?city=" + encodeURIComponent(city) + "&history=1",
+            { credentials: "same-origin" }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Could not load rate history.");
+        }
+
+        const history = result.history || [];
+
+        if (history.length === 0) {
+            const row = document.createElement("tr");
+            const cell = addCell(row, "No rate history found for this city.");
+            cell.colSpan = 8;
+            cell.className = "empty";
+            historyBody.appendChild(row);
+            return;
+        }
+
+        history.forEach(record => {
+            const row = document.createElement("tr");
+
+            addCell(row, record.material_name);
+            addCell(row, record.category);
+            addCell(row, record.unit);
+            addCell(row, formatPrice(record.unit_price));
+            addCell(row, record.source_name);
+            addCell(row, record.rate_date);
+            addCell(
+                row,
+                (record.verification_status || "").replaceAll("_", " ")
+            );
+
+            addEditButton(row, record.rate_id);
+            historyBody.appendChild(row);
+        });
+
+    } catch (error) {
+        const row = document.createElement("tr");
+        const cell = addCell(row, error.message);
+        cell.colSpan = 8;
+        cell.className = "empty";
+        historyBody.appendChild(row);
+    }
+}
+
+async function loadRates() {
+    clearMessage();
+
+    const city = cityInput.value.trim();
+
+    if (!city) {
+        showMessage("Please enter a city name.", "error");
+        return;
+    }
+
+    document.getElementById("selectedCity").textContent = city;
+    tableBody.replaceChildren();
+
+    const loadingRow = document.createElement("tr");
+    const loadingCell = document.createElement("td");
+    loadingCell.colSpan = 8;
+    loadingCell.className = "empty";
+    loadingCell.textContent = "Loading rates...";
+    loadingRow.appendChild(loadingCell);
+    tableBody.appendChild(loadingRow);
+
+    try {
+        const response = await fetch(
+            API_URL + "?city=" + encodeURIComponent(city),
+            { credentials: "same-origin" }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Could not load rates.");
+        }
+
+        materials = result.materials || [];
+        populateMaterials();
+
+        const available = materials.filter(
+            item => item.unit_price !== null
+        ).length;
+
+        document.getElementById("totalMaterials").textContent =
+            materials.length;
+
+        document.getElementById("ratesAvailable").textContent =
+            available;
+
+        tableBody.replaceChildren();
+
+        if (materials.length === 0) {
+            const row = document.createElement("tr");
+            const cell = addCell(row, "No materials found.");
+            cell.colSpan = 8;
+            cell.className = "empty";
+            tableBody.appendChild(row);
+        } else {
+            materials.forEach(material => {
+                const row = document.createElement("tr");
+
+                addCell(row, material.material_name);
+                addCell(row, material.category);
+                addCell(row, material.unit);
+                addCell(row, formatPrice(material.unit_price));
+                addCell(row, material.source_name || "—");
+                addCell(row, material.rate_date || "—");
+
+                const statusCell = addCell(
+                    row,
+                    material.verification_status
+                        ? material.verification_status.replaceAll("_", " ")
+                        : "No rate"
+                );
+
+                if (material.verification_status) {
+                    const status = document.createElement("span");
+                    status.className = "status";
+                    status.textContent =
+                        material.verification_status.replaceAll("_", " ");
+                    statusCell.replaceChildren(status);
+                }
+
+                addEditButton(row, material.rate_id);
+                tableBody.appendChild(row);
+            });
+        }
+
+        await loadHistory();
+
+    } catch (error) {
+        tableBody.replaceChildren();
+
+        const row = document.createElement("tr");
+        const cell = addCell(row, error.message);
+        cell.colSpan = 8;
+        cell.className = "empty";
+        tableBody.appendChild(row);
+
+        showMessage(error.message, "error");
+    }
+}
+
+function editRate(rateId) {
+    const historyBody = document.getElementById("historyTable");
+
+    // Use the matching record from the loaded history data.
+    fetch(
+        API_URL + "?city=" + encodeURIComponent(cityInput.value.trim()) + "&history=1",
+        { credentials: "same-origin" }
+    )
+    .then(response => response.json())
+    .then(result => {
+        if (!result.success) {
+            throw new Error(result.message || "Could not find rate.");
+        }
+
+        const record = (result.history || []).find(
+            item => Number(item.rate_id) === Number(rateId)
+        );
+
+        if (!record) {
+            throw new Error("Selected rate record was not found.");
+        }
+
+        editingRateId = Number(record.rate_id);
+
+        cityInput.value = record.city;
+        materialSelect.value = record.material_id;
+
+        document.getElementById("unitPrice").value = record.unit_price;
+        document.getElementById("rateDate").value = record.rate_date;
+        document.getElementById("sourceName").value = record.source_name;
+        document.getElementById("sourceUrl").value = record.source_url || "";
+        document.getElementById("verificationStatus").value =
+            record.verification_status;
+        document.getElementById("notes").value = record.notes || "";
+
+        saveButton.textContent = "Update Material Rate";
+
+        clearMessage();
+        showMessage(
+            "Editing rate record #" + rateId + ". Make changes and click Update Material Rate.",
+            "success"
+        );
+
+        document.getElementById("cancelEditButton").hidden = false;
+        form.scrollIntoView({ behavior: "smooth", block: "start" });
+    })
+    .catch(error => showMessage(error.message, "error"));
+}
+
+function cancelEdit() {
+    editingRateId = null;
+    form.reset();
+
+    cityInput.value = document.getElementById("selectedCity").textContent;
+
+    document.getElementById("rateDate").value =
+        new Date().toISOString().slice(0, 10);
+
+    document.getElementById("verificationStatus").value = "indicative";
+
+    saveButton.textContent = "Save Material Rate";
+    document.getElementById("cancelEditButton").hidden = true;
+
+    clearMessage();
+}
+
+const cancelButton = createButton(
+    "Cancel Edit",
+    "btn btn-secondary",
+    cancelEdit
+);
+
+cancelButton.id = "cancelEditButton";
+cancelButton.hidden = true;
+saveButton.parentElement.appendChild(cancelButton);
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+    clearMessage();
+
+    if (!form.reportValidity()) return;
+
+    saveButton.disabled = true;
+    saveButton.textContent = editingRateId ? "Updating..." : "Saving...";
+
+    const payload = {
+        city: cityInput.value.trim(),
+        materialId: Number(materialSelect.value),
+        unitPrice: Number(document.getElementById("unitPrice").value),
+        rateDate: document.getElementById("rateDate").value,
+        sourceName: document.getElementById("sourceName").value.trim(),
+        sourceUrl: document.getElementById("sourceUrl").value.trim(),
+        verificationStatus:
+            document.getElementById("verificationStatus").value,
+        notes: document.getElementById("notes").value.trim()
+    };
+
+    if (editingRateId) {
+        payload.rateId = editingRateId;
+    }
+
+    try {
+        const response = await fetch(API_URL, {
+            method: editingRateId ? "PUT" : "POST",
+            credentials: "same-origin",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Could not save rate.");
+        }
+
+        const wasEditing = editingRateId !== null;
+
+        form.reset();
+        editingRateId = null;
+
+        cityInput.value = payload.city;
+
+        document.getElementById("rateDate").value =
+            new Date().toISOString().slice(0, 10);
+
+        document.getElementById("verificationStatus").value = "indicative";
+
+        saveButton.textContent = "Save Material Rate";
+        document.getElementById("cancelEditButton").hidden = true;
+
+        await loadRates();
+
+        showMessage(
+            wasEditing
+                ? "Material rate updated successfully!"
+                : "Material rate saved successfully!",
+            "success"
+        );
+
+    } catch (error) {
+        showMessage(error.message, "error");
+    } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = editingRateId
+            ? "Update Material Rate"
+            : "Save Material Rate";
+    }
+});
+
+document.getElementById("refreshButton").addEventListener("click", loadRates);
+
+cityInput.addEventListener("change", function() {
+    if (editingRateId !== null) cancelEdit();
+    loadRates();
+});
+
+addLatestActionHeader();
+createHistorySection();
+
+document.getElementById("rateDate").value =
+    new Date().toISOString().slice(0, 10);
+
+loadRates();
+</script>
+
+</body>
+</html>
